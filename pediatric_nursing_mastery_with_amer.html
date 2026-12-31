@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en" data-ui="royal" data-theme="ocean">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pediatric Nursing Mastery with Amer</title>
+<style>
+  /* =========================================================
+     DESIGN TOKENS, 6 COLOR THEMES & 3 SWITCHABLE UI STYLES
+     100% Offline Self-Contained (Zero External CDN Requests)
+     ========================================================= */
+  :root {
+    --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-scale: 1;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 12px;
+    --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.08);
+    --shadow-hard: 0 6px 0 rgba(15, 23, 42, 0.14);
+
+    /* Default Palette: Ocean Blue */
+    --accent: #2563eb;
+    --accent-2: #0ea5e9;
+    --accent-soft: #dbeafe;
+    --accent-text: #ffffff;
+    --gold: #facc15;
+    --gold-dark: #eab308;
+    --success: #10b981;
+    --success-soft: #d1fae5;
+    --danger: #ef4444;
+    --danger-soft: #fee2e2;
+    --warn: #f59e0b;
+
+    --bg: #eef2ff;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --border: #e2e8f0;
+    --header-bg: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0ea5e9 100%);
+    --header-text: #ffffff;
+  }
+
+  /* 6+ Color Theme Palettes */
+  [data-theme="ocean"] {
+    --accent: #2563eb; --accent-2: #0ea5e9; --accent-soft: #dbeafe;
+    --header-bg: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #0ea5e9 100%);
+  }
+  [data-theme="emerald"] {
+    --accent: #059669; --accent-2: #10b981; --accent-soft: #d1fae5;
+    --header-bg: linear-gradient(135deg, #047857 0%, #059669 55%, #14b8a6 100%);
+  }
+  [data-theme="purple"] {
+    --accent: #7c3aed; --accent-2: #a855f7; --accent-soft: #ede9fe;
+    --header-bg: linear-gradient(135deg, #5b21b6 0%, #7c3aed 55%, #a855f7 100%);
+  }
+  [data-theme="sunset"] {
+    --accent: #ea580c; --accent-2: #f97316; --accent-soft: #ffedd5;
+    --header-bg: linear-gradient(135deg, #c2410c 0%, #ea580c 55%, #f59e0b 100%);
+  }
+  [data-theme="rose"] {
+    --accent: #e11d48; --accent-2: #f43f5e; --accent-soft: #ffe4e6;
+    --header-bg: linear-gradient(135deg, #be123c 0%, #e11d48 55%, #ec4899 100%);
+  }
+  [data-theme="gold"] {
+    --accent: #ca8a04; --accent-2: #f59e0b; --accent-soft: #fef9c3;
+    --header-bg: linear-gradient(135deg, #1e293b 0%, #334155 55%, #b45309 100%);
+  }
+
+  /* UI 1: Royal Blue Card (Quiz Baba Inspired) */
+  [data-ui="royal"] body {
+    background: linear-gradient(180deg, #eff6ff 0%, #e0e7ff 100%);
+  }
+  [data-ui="royal"] .quiz-hero-band {
+    display: block;
+    background: var(--header-bg);
+    padding: 18px 16px 68px;
+    color: #fff;
+    border-radius: 0 0 32px 32px;
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.25);
+  }
+  [data-ui="royal"] .main-wrap { margin-top: -54px; }
+  [data-ui="royal"] .q-card {
+    background: #fff;
+    border-radius: 26px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+    border: 2px solid #e2e8f0;
+  }
+  [data-ui="royal"] .option-btn.selected {
+    background: var(--gold) !important;
+    color: #0f172a !important;
+    border: 2.5px solid #0f172a !important;
+    box-shadow: 0 5px 0 #0f172a !important;
+    transform: translateY(-2px);
+  }
+
+  /* UI 2: Soft Pastel Study (Daily Quiz Inspired) */
+  [data-ui="pastel"] body {
+    background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 45%, #faf5ff 100%);
+  }
+  [data-ui="pastel"] .quiz-hero-band {
+    display: block;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text);
+    padding: 14px 16px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+  }
+  [data-ui="pastel"] .main-wrap { margin-top: 10px; }
+  [data-ui="pastel"] .q-card {
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 28px;
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 14px 35px rgba(99, 102, 241, 0.08);
+  }
+  [data-ui="pastel"] .option-btn {
+    border-radius: 999px;
+    border: 1.5px solid #e2e8f0;
+    background: #ffffff;
+  }
+  [data-ui="pastel"] .option-btn.selected,
+  [data-ui="pastel"] .option-btn.correct {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+    color: #ffffff !important;
+    border-color: #059669 !important;
+  }
+  [data-ui="pastel"] .option-btn.selected .opt-letter,
+  [data-ui="pastel"] .option-btn.correct .opt-letter {
+    background: rgba(255,255,255,0.28) !important;
+    color: #fff !important;
+  }
+
+  /* UI 3: Midnight Fire Neon (Effect Images Inspired) */
+  [data-ui="neon"] {
+    --bg: #0b1120;
+    --surface: #0f172a;
+    --surface-2: #1e293b;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --header-bg: linear-gradient(135deg, #090d16 0%, #111827 60%, #1e1b4b 100%);
+  }
+  [data-ui="neon"] body {
+    background: radial-gradient(circle at top right, #1e1b4b 0%, #0f172a 45%, #020617 100%);
+    color: #f8fafc;
+  }
+  [data-ui="neon"] .frozen-header {
+    background: rgba(9, 13, 22, 0.92);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+    color: #f8fafc;
+  }
+  [data-ui="neon"] .quiz-hero-band {
+    display: block;
+    background: transparent;
+    padding: 12px 16px 6px;
+    color: #f8fafc;
+  }
+  [data-ui="neon"] .q-card {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1.5px solid rgba(251, 146, 60, 0.55);
+    box-shadow: 0 0 28px rgba(249, 115, 22, 0.16), 0 0 60px rgba(56, 189, 248, 0.08);
+    border-radius: 24px;
+    color: #f8fafc;
+  }
+  [data-ui="neon"] .option-btn {
+    background: #1e293b;
+    border: 1.5px solid #334155;
+    color: #f1f5f9;
+  }
+  [data-ui="neon"] .option-btn:hover:not(:disabled) {
+    border-color: #38bdf8;
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+  }
+  [data-ui="neon"] .option-btn.selected {
+    background: linear-gradient(135deg, #f59e0b, #ea580c) !important;
+    color: #0b1120 !important;
+    border-color: #fde047 !important;
+    box-shadow: 0 0 22px rgba(251, 146, 60, 0.6) !important;
+  }
+  [data-ui="neon"] .rationale-box {
+    background: rgba(30, 41, 59, 0.95);
+    border-left-color: #38bdf8;
+    color: #e2e8f0;
+  }
+  [data-ui="neon"] .chip-btn, [data-ui="neon"] .select-pill {
+    background: #1e293b;
+    color: #f8fafc;
+    border-color: #334155;
+  }
+  [data-ui="neon"] .drawer-panel, [data-ui="neon"] .modal-card {
+    background: #0f172a;
+    color: #f8fafc;
+    border: 1px solid #334155;
+  }
+  [data-ui="neon"] .cat-tile { background: #1e293b; color: #f8fafc; border-color: #334155; }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; font-family: var(--font-main); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+  body { font-size: calc(15px * var(--font-scale)); transition: background 0.3s ease, color 0.3s ease; }
+
+  /* Full-Screen Particle Canvas (Image-Inspired Effects) */
+  #fx-canvas {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 900;
+  }
+
+  /* =========================================================
+     3-SECOND STUNNING INTRO SPLASH
+     ========================================================= */
+  #intro-overlay {
+    position: fixed; inset: 0; z-index: 1200;
+    background: radial-gradient(circle at center, #1e3a8a 0%, #0f172a 70%, #020617 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; color: #ffffff; text-align: center;
+    transition: opacity 0.55s ease, visibility 0.55s ease;
+  }
+  #intro-overlay.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+  .intro-emblem {
+    width: 96px; height: 96px; border-radius: 28px;
+    background: linear-gradient(135deg, #38bdf8, #2563eb 55%, #f59e0b);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 40px rgba(56, 189, 248, 0.55), 0 0 80px rgba(245, 158, 11, 0.3);
+    animation: introPulse 1.4s ease-in-out infinite;
+    margin-bottom: 18px;
+  }
+  @keyframes introPulse {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.08) rotate(3deg); }
+  }
+  .intro-title {
+    font-size: clamp(1.5rem, 5vw, 2.3rem);
+    font-weight: 800; letter-spacing: -0.02em; margin: 0 0 6px;
+    background: linear-gradient(90deg, #fff, #fde047, #38bdf8, #fff);
+    background-size: 200% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shimmerText 2.2s linear infinite;
+  }
+  @keyframes shimmerText { to { background-position: 200% center; } }
+  .intro-sub { opacity: 0.85; font-size: 0.95rem; margin-bottom: 22px; }
+  .intro-bar {
+    width: min(320px, 82vw); height: 8px; border-radius: 999px;
+    background: rgba(255,255,255,0.16); overflow: hidden; margin-bottom: 18px;
+  }
+  .brand-title { font-weight: 800; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: inline-flex; align-items: center; gap: 6px; }
+  .brand-sub { font-size: 0.72rem; color: var(--text-muted); }
+  /* Animated Moving Child ("طفل يتحرك") */
+  .moving-child {
+    display: inline-flex; align-items: center; justify-content: center;
+    transform-origin: center bottom;
+    animation: childWalkBounce 1.15s ease-in-out infinite;
+    filter: drop-shadow(0 2px 4px rgba(37, 99, 235, 0.25));
+  }
+  .moving-child-arm {
+    transform-origin: 18px 14px;
+    animation: childWave 0.9s ease-in-out infinite alternate;
+  }
+  .moving-child-leg-l {
+    transform-origin: 11px 22px;
+    animation: childStepL 0.65s ease-in-out infinite alternate;
+  }
+  .moving-child-leg-r {
+    transform-origin: 15px 22px;
+    animation: childStepR 0.65s ease-in-out infinite alternate;
+  }
+  @keyframes childWalkBounce {
+    0%, 100% { transform: translateY(0) translateX(0) rotate(-4deg); }
+    25% { transform: translateY(-3px) translateX(2px) rotate(4deg); }
+    50% { transform: translateY(0) translateX(4px) rotate(-3deg); }
+    75% { transform: translateY(-3px) translateX(2px) rotate(4deg); }
+  }
+  @keyframes childWave {
+    from { transform: rotate(-18deg); }
+    to { transform: rotate(28deg); }
+  }
+  @keyframes childStepL {
+    from { transform: rotate(-18deg); }
+    to { transform: rotate(18deg); }
+  }
+  @keyframes childStepR {
+    from { transform: rotate(18deg); }
+    to { transform: rotate(-18deg); }
+  }
+  .header-stats { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .stat-pill {
+    background: var(--accent-soft); color: var(--accent);
+    padding: 4px 10px; border-radius: 999px; font-weight: 800; font-size: 0.78rem;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .stat-pill.score { background: #dcfce7; color: #166534; }
+  .stat-pill.timer { background: #fef3c7; color: #92400e; }
+
+  .header-controls {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; align-items: center; gap: 6px;
+    padding: 4px 14px 9px;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .header-controls::-webkit-scrollbar { display: none; }
+  .chip-btn, .select-pill {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 0.76rem; font-weight: 700;
+    cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+  .chip-btn:hover, .select-pill:hover { border-color: var(--accent); }
+  .chip-btn.active {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+  }
+  .ui-switch { display: inline-flex; background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 999px; padding: 2px; }
+  .ui-switch button {
+    border: none; background: transparent; color: var(--text-muted);
+    padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+  }
+  .ui-switch button.active { background: var(--accent); color: #fff; }
+
+  /* =========================================================
+     ANIMATED COPYRIGHT ADVERTISING BANNER (AMER ALSHARIF)
+     ========================================================= */
+  #amer-banner {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(90px);
+    z-index: 650;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0f172a 100%);
+    color: #ffffff;
+    border: 1.5px solid rgba(250, 204, 21, 0.7);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.35), 0 0 22px rgba(244, 63, 94, 0.35);
+    padding: 9px 20px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 9px;
+    font-weight: 800; font-size: 0.86rem; letter-spacing: 0.06em;
+    opacity: 0; pointer-events: none;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    white-space: nowrap;
+  }
+  #amer-banner.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .amer-heart {
+    display: inline-block; font-size: 1.25rem;
+    animation: heartBeatDanceFloat 1.2s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px rgba(244, 63, 94, 0.9));
+  }
+  @keyframes heartBeatDanceFloat {
+    0%   { transform: scale(1) translateY(0) rotate(-6deg); }
+    20%  { transform: scale(1.28) translateY(-4px) rotate(8deg); }
+    40%  { transform: scale(1.05) translateY(-1px) rotate(-6deg); }
+    60%  { transform: scale(1.32) translateY(-5px) rotate(6deg); }
+    80%  { transform: scale(1.08) translateY(-2px) rotate(-4deg); }
+    100% { transform: scale(1) translateY(0) rotate(-6deg); }
+  }
+  .amer-name {
+    background: linear-gradient(90deg, #fde047, #fb7185, #38bdf8, #fde047);
+    background-size: 220% auto;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: shimmerText 2.5s linear infinite;
+  }
+
+  /* =========================================================
+     HERO BAND & MAIN QUIZ CONTAINER
+     ========================================================= */
+  .quiz-hero-band { display: none; }
+  .hero-inner {
+    max-width: 960px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .hero-level { font-size: 1.25rem; font-weight: 800; }
+  .progress-track {
+    width: 100%; height: 10px; border-radius: 999px;
+    background: rgba(255,255,255,0.28); overflow: hidden; margin-top: 8px;
+  }
+  [data-ui="pastel"] .progress-track { background: #e2e8f0; }
+  .progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #facc15, #fb923c, #22c55e);
+    border-radius: 999px; transition: width 0.35s ease;
+  }
+
+  .main-wrap { max-width: 920px; margin: 14px auto 92px; padding: 0 14px; }
+
+  /* Category Quick Bar */
+  .cat-strip {
+    display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; scrollbar-width: none;
+  }
+  .cat-strip::-webkit-scrollbar { display: none; }
+  .cat-tile {
+    flex: 0 0 auto;
+    background: var(--surface); border: 1.5px solid var(--border);
+    padding: 7px 13px; border-radius: 14px; font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    color: var(--text);
+  }
+  .cat-tile:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .cat-tile.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Question Card */
+  .q-card { padding: 20px; margin-bottom: 16px; transition: all 0.25s ease; }
+  .q-meta {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .q-badge-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .q-num-badge {
+    background: var(--accent); color: #fff; padding: 4px 12px; border-radius: 999px;
+    font-weight: 800; font-size: 0.8rem;
+  }
+  .q-sec-badge {
+    background: var(--accent-soft); color: var(--accent); padding: 4px 11px; border-radius: 999px;
+    font-weight: 700; font-size: 0.76rem;
+  }
+  .q-actions { display: flex; gap: 6px; }
+  .icon-btn {
+    border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 5px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; transition: transform 0.15s ease, background 0.2s;
+  }
+  .icon-btn:active { transform: scale(0.92); }
+  .icon-btn.flagged { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+
+  .q-text {
+    font-size: calc(1.12rem * var(--font-scale));
+    font-weight: 700; line-height: 1.5; margin: 6px 0 16px;
+  }
+
+  /* Inline SVG Cast Schematic Box */
+  .svg-cast-box {
+    background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 18px;
+    padding: 12px; margin: 0 0 16px; text-align: center;
+  }
+  [data-ui="neon"] .svg-cast-box { background: #1e293b; border-color: #475569; }
+  .svg-cast-box svg { max-width: 240px; height: auto; display: block; margin: 0 auto; }
+  .svg-cast-caption {
+    margin-top: 8px; font-size: 0.8rem; font-weight: 700; color: var(--accent);
+  }
+
+  /* Answer Options */
+  .options-list { display: grid; gap: 10px; }
+  .option-btn {
+    width: 100%; text-align: left;
+    display: flex; align-items: center; gap: 12px;
+    padding: 13px 15px; border-radius: 16px;
+    border: 2px solid var(--border); background: var(--surface);
+    color: var(--text); font-family: inherit;
+    font-size: calc(0.97rem * var(--font-scale)); font-weight: 600; line-height: 1.4;
+    cursor: pointer; transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateX(3px); }
+  .option-btn:disabled { cursor: default; opacity: 0.96; }
+  .opt-letter {
+    width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+    background: var(--accent-soft); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 0.9rem;
+  }
+  .option-btn.correct {
+    background: var(--success-soft) !important; border-color: var(--success) !important; color: #065f46 !important;
+  }
+  .option-btn.correct .opt-letter { background: var(--success) !important; color: #fff !important; }
+  .option-btn.wrong {
+    background: var(--danger-soft) !important; border-color: var(--danger) !important; color: #991b1b !important;
+  }
+  .option-btn.wrong .opt-letter { background: var(--danger) !important; color: #fff !important; }
+
+  /* Rationale Panel */
+  .rationale-box {
+    margin-top: 16px; padding: 14px 16px;
+    background: #eff6ff; border-left: 5px solid var(--accent);
+    border-radius: 14px; font-size: 0.93rem; line-height: 1.55;
+    animation: slideFade 0.35s ease;
+  }
+  .rationale-box.correct-rat { border-left-color: var(--success); background: #ecfdf5; color: #064e3b; }
+  .rationale-box.wrong-rat { border-left-color: var(--danger); background: #fef2f2; color: #7f1d1d; }
+  @keyframes slideFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Notes Area */
+  .notes-box { margin-top: 12px; display: none; }
+  .notes-box.open { display: block; }
+  .notes-box textarea {
+    width: 100%; min-height: 68px; border-radius: 12px;
+    border: 1.5px solid var(--border); padding: 10px;
+    font-family: inherit; font-size: 0.88rem;
+    background: var(--surface-2); color: var(--text);
+  }
+
+  /* Motivational Navigation Buttons */
+  .nav-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-top: 18px; flex-wrap: wrap;
+  }
+  .nav-btn {
+    border: none; border-radius: 999px; padding: 12px 22px;
+    font-family: inherit; font-weight: 800; font-size: 0.95rem;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+    position: relative; overflow: hidden;
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+  }
+  .nav-btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.03); }
+  .nav-btn:active:not(:disabled) { transform: scale(0.95); }
+  .nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .nav-btn.back {
+    background: var(--surface); color: var(--text); border: 2px solid var(--border);
+  }
+  .nav-btn.submit {
+    background: linear-gradient(135deg, #f59e0b, #ea580c); color: #fff;
+    box-shadow: 0 8px 20px rgba(234, 88, 12, 0.35);
+    animation: submitGlow 2s ease-in-out infinite;
+  }
+  @keyframes submitGlow {
+    0%, 100% { box-shadow: 0 6px 16px rgba(234, 88, 12, 0.3); }
+    50% { box-shadow: 0 8px 26px rgba(245, 158, 11, 0.55); }
+  }
+  .nav-btn.next {
+    background: var(--header-bg); color: #fff;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.32);
+  }
+  .nav-btn.next::after {
+    content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+    transform: skewX(-20deg);
+    animation: btnShimmer 3.2s infinite;
+  }
+  @keyframes btnShimmer { 0% { left: -120%; } 45%, 100% { left: 160%; } }
+  .arrow-float-r { display: inline-block; animation: arrowNudgeR 1.2s ease-in-out infinite; }
+  .arrow-float-l { display: inline-block; animation: arrowNudgeL 1.2s ease-in-out infinite; }
+  @keyframes arrowNudgeR { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+  @keyframes arrowNudgeL { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-4px); } }
+
+  /* =========================================================
+     ADORABLE 4-SECOND ANIMATED RANK GLANCE OVERLAY
+     ========================================================= */
+  #rank-glance {
+    position: fixed; inset: 0; z-index: 950;
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px;
+    background: rgba(15, 23, 42, 0.42);
+    backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.32s ease, visibility 0.32s ease;
+  }
+  #rank-glance.show { opacity: 1; visibility: visible; pointer-events: auto; }
+  .rank-card {
+    width: min(370px, 92vw);
+    background: linear-gradient(160deg, #ffffff 0%, #f0f9ff 100%);
+    color: #0f172a; border-radius: 30px; padding: 24px 22px 18px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35), 0 0 0 4px rgba(250, 204, 21, 0.55);
+    transform: scale(0.84) translateY(20px);
+    transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  #rank-glance.show .rank-card { transform: scale(1) translateY(0); }
+  .rank-mascot {
+    font-size: 3.4rem; line-height: 1; margin-bottom: 8px;
+    display: inline-block;
+    animation: mascotBounce 0.9s ease-in-out infinite;
+  }
+  @keyframes mascotBounce {
+    0%, 100% { transform: translateY(0) rotate(-4deg) scale(1); }
+    50% { transform: translateY(-9px) rotate(5deg) scale(1.09); }
+  }
+  .rank-status { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+  .rank-status.ok { color: #059669; }
+  .rank-status.no { color: #dc2626; }
+  .rank-title { font-size: 1.35rem; font-weight: 900; margin: 4px 0 6px; color: #1e293b; }
+  .rank-phrase { font-size: 0.88rem; color: #475569; margin: 0 0 14px; font-weight: 600; }
+  .rank-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px;
+  }
+  .rank-stat {
+    background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 8px 6px;
+  }
+  .rank-stat b { display: block; font-size: 1.05rem; color: var(--accent); }
+  .rank-stat span { font-size: 0.68rem; color: #64748b; font-weight: 700; text-transform: uppercase; }
+  .rank-timer-bar {
+    width: 100%; height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin-bottom: 8px;
+  }
+  .rank-timer-fill {
+    height: 100%; width: 100%;
+    background: linear-gradient(90deg, #10b981, #facc15, #f97316);
+    transform-origin: left center;
+  }
+  .rank-skip { font-size: 0.76rem; color: #64748b; font-weight: 700; }
+
+  /* =========================================================
+     DRAWERS, MODALS & RESULTS VIEW
+     ========================================================= */
+  .drawer-backdrop {
+    position: fixed; inset: 0; z-index: 800;
+    background: rgba(15, 23, 42, 0.45);
+    display: none; justify-content: flex-end;
+  }
+  .drawer-backdrop.open { display: flex; }
+  .drawer-panel {
+    width: min(390px, 92vw); height: 100%; background: var(--surface);
+    padding: 18px; overflow-y: auto;
+    box-shadow: -12px 0 36px rgba(0,0,0,0.2);
+  }
+  .q-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-top: 12px; }
+  .q-grid button {
+    aspect-ratio: 1; border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--surface-2); color: var(--text); font-weight: 800; font-size: 0.8rem; cursor: pointer;
+  }
+  .q-grid button.current { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .q-grid button.ok { background: #10b981; color: #fff; border-color: #10b981; }
+  .q-grid button.bad { background: #ef4444; color: #fff; border-color: #ef4444; }
+  .q-grid button.flag { outline: 2.5px solid #f59e0b; outline-offset: -2px; }
+
+  .results-card { padding: 24px; border-radius: 26px; background: var(--surface); border: 1.5px solid var(--border); box-shadow: var(--shadow-soft); }
+  .sec-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 12px; border-radius: 12px; background: var(--surface-2); margin-bottom: 8px; font-size: 0.88rem; font-weight: 600;
+  }
+  .mini-bar { flex: 1; max-width: 120px; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .mini-bar > div { height: 100%; background: var(--accent); }
+
+  footer {
+    text-align: center; padding: 18px 14px 28px; color: var(--text-muted); font-size: 0.8rem;
+  }
+  footer a { cursor: pointer; font-weight: 800; color: var(--accent); text-decoration: none; }
+
+  .intro-bar-fill {
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #facc15, #f97316);
+    transform-origin: left center;
+    animation: introFill 3s linear forwards;
+  }
+  @keyframes introFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .intro-skip {
+    background: rgba(255,255,255,0.14); color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.35);
+    padding: 8px 18px; border-radius: 999px;
+    font-weight: 700; font-size: 0.86rem; cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .intro-skip:hover { background: rgba(255,255,255,0.24); transform: translateY(-1px); }
+
+  /* Frozen Sticky Top Header */
+  .frozen-header {
+    position: sticky; top: 0; z-index: 700;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  .header-top {
+    max-width: 1120px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 14px 4px;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .brand-badge {
+    width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0;
+    background: var(--header-bg); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 0.88rem;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fx-canvas"></canvas>
+
+<!-- 3-Second Animated Intro Screen -->
+<div id="intro-overlay">
+  <div class="intro-emblem">
+    <svg width="52" height="52" viewBox="0 0 28 28" fill="none">
+      <circle cx="13.5" cy="7.5" r="5" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/>
+      <circle cx="11.8" cy="7" r="0.8" fill="#1e293b"/>
+      <circle cx="15.2" cy="7" r="0.8" fill="#1e293b"/>
+      <path d="M11.6 9.3 Q13.5 11 15.4 9.3" stroke="#be123c" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+      <path d="M10.5 3.6 Q13.5 1.2 16.2 3.8" stroke="#92400e" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <rect x="9.5" y="13" width="8" height="9" rx="3.5" fill="#38bdf8" stroke="#0284c7" stroke-width="1.3"/>
+      <line x1="9.5" y1="15" x2="5.5" y2="18.5" stroke="#fde68a" stroke-width="2.6" stroke-linecap="round"/>
+      <line class="moving-child-arm" x1="17.5" y1="14.5" x2="22" y2="10.5" stroke="#fde68a" stroke-width="2.6" stroke-linecap="round"/>
+      <line class="moving-child-leg-l" x1="11.5" y1="21.5" x2="10" y2="26.2" stroke="#1e3a8a" stroke-width="2.6" stroke-linecap="round"/>
+      <line class="moving-child-leg-r" x1="15.5" y1="21.5" x2="17" y2="26.2" stroke="#1e3a8a" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <h1 class="intro-title">Pediatric Nursing Mastery with Amer</h1>
+  <div class="intro-sub">
+    <span class="moving-child" aria-label="animated moving child" style="margin-right:6px;">
+      <svg width="32" height="32" viewBox="0 0 28 28" fill="none">
+        <circle cx="13.5" cy="7.5" r="5" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/>
+        <circle cx="11.8" cy="7" r="0.8" fill="#1e293b"/>
+        <circle cx="15.2" cy="7" r="0.8" fill="#1e293b"/>
+        <path d="M11.6 9.3 Q13.5 11 15.4 9.3" stroke="#be123c" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+        <path d="M10.5 3.6 Q13.5 1.2 16.2 3.8" stroke="#92400e" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <rect x="9.5" y="13" width="8" height="9" rx="3.5" fill="#38bdf8" stroke="#0284c7" stroke-width="1.3"/>
+        <line x1="9.5" y1="15" x2="5.5" y2="18.5" stroke="#fde68a" stroke-width="2.6" stroke-linecap="round"/>
+        <line class="moving-child-arm" x1="17.5" y1="14.5" x2="22" y2="10.5" stroke="#fde68a" stroke-width="2.6" stroke-linecap="round"/>
+        <line class="moving-child-leg-l" x1="11.5" y1="21.5" x2="10" y2="26.2" stroke="#1e3a8a" stroke-width="2.6" stroke-linecap="round"/>
+        <line class="moving-child-leg-r" x1="15.5" y1="21.5" x2="17" y2="26.2" stroke="#1e3a8a" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+    </span>
+    Prepared by: Thamer Al-Shaikhi
+  </div>
+  <div class="intro-bar"><div class="intro-bar-fill"></div></div>
+  <button class="intro-skip" onclick="hideIntro()">Skip Intro →</button>
+</div>
+
+<!-- Frozen Header -->
+<header class="frozen-header">
+  <div class="header-top">
+    <div class="brand-wrap">
+      <div class="brand-badge">PN</div>
+      <div>
+        <div class="brand-title">
+          <span>Pediatric Nursing Mastery with Amer</span>
+          <span class="moving-child" aria-label="animated moving child">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+              <circle cx="13.5" cy="7.5" r="5" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/>
+              <circle cx="11.8" cy="7" r="0.8" fill="#1e293b"/>
+              <circle cx="15.2" cy="7" r="0.8" fill="#1e293b"/>
+              <path d="M11.6 9.3 Q13.5 11 15.4 9.3" stroke="#be123c" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+              <path d="M10.5 3.6 Q13.5 1.2 16.2 3.8" stroke="#92400e" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <rect x="9.5" y="13" width="8" height="9" rx="3.5" fill="#38bdf8" stroke="#0284c7" stroke-width="1.3"/>
+              <line x1="9.5" y1="15" x2="5.5" y2="18.5" stroke="#fde68a" stroke-width="2.6" stroke-linecap="round"/>
+              <line class="moving-child-arm" x1="17.5" y1="14.5" x2="22" y2="10.5" stroke="#fde68a" stroke-width="2.6" stroke-linecap="round"/>
+              <line class="moving-child-leg-l" x1="11.5" y1="21.5" x2="10" y2="26.2" stroke="#1e3a8a" stroke-width="2.6" stroke-linecap="round"/>
+              <line class="moving-child-leg-r" x1="15.5" y1="21.5" x2="17" y2="26.2" stroke="#1e3a8a" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="header-stats">
+      <span class="stat-pill" id="stat-progress">1/127</span>
+      <span class="stat-pill score" id="stat-score">✓ 0</span>
+      <span class="stat-pill timer" id="stat-timer">00:00</span>
+    </div>
+  </div>
+  <div class="header-controls">
+    <div class="ui-switch" title="Switch UI Style">
+      <button id="ui-royal" class="active" onclick="setUI('royal')">UI 1</button>
+      <button id="ui-pastel" onclick="setUI('pastel')">UI 2</button>
+      <button id="ui-neon" onclick="setUI('neon')">UI 3</button>
+    </div>
+    <select class="select-pill" id="theme-select" onchange="setTheme(this.value)" title="Color Theme">
+      <option value="ocean">🌊 Ocean</option>
+      <option value="emerald">🌿 Emerald</option>
+      <option value="purple">🔮 Purple</option>
+      <option value="sunset">🔥 Sunset</option>
+      <option value="rose">🌸 Rose</option>
+      <option value="gold">✨ Midnight Gold</option>
+    </select>
+    <button class="chip-btn active" id="btn-fx" onclick="toggleFX()">✨ FX: ON</button>
+    <button class="chip-btn" id="btn-shuf-q" onclick="toggleShuffleQ()">🔀 Shuffle Q</button>
+    <button class="chip-btn" id="btn-shuf-a" onclick="toggleShuffleA()">🎲 Shuffle A</button>
+    <button class="chip-btn" onclick="openGrid()">📋 Grid</button>
+    <button class="chip-btn" onclick="changeFont(-0.08)">A-</button>
+    <button class="chip-btn" onclick="changeFont(0.08)">A+</button>
+    <button class="chip-btn" id="btn-fs" onclick="toggleFullscreen()">⛶ Full</button>
+    <button class="chip-btn" onclick="showResults()">📊 Summary</button>
+  </div>
+</header>
+
+<!-- Hero Band (Dynamic per UI option) -->
+<section class="quiz-hero-band">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-level" id="hero-rank">🍼 Newborn Novice • Level 1</div>
+      <div style="font-size:0.82rem;opacity:0.9;" id="hero-streak">Streak: 0 🔥 • Accuracy: 0%</div>
+    </div>
+    <div style="min-width:190px;flex:1;max-width:340px;">
+      <div style="display:flex;justify-content:space-between;font-size:0.75rem;font-weight:700;">
+        <span>Progress</span><span id="hero-pct">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="hero-progress-fill"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Quiz Workspace -->
+<main class="main-wrap">
+  <div class="cat-strip" id="cat-strip"></div>
+
+  <div id="quiz-view">
+    <div class="q-card">
+      <div class="q-meta">
+        <div class="q-badge-row">
+          <span class="q-num-badge" id="q-num-badge">Q1</span>
+          <span class="q-sec-badge" id="q-sec-badge">Problems of the Newborn</span>
+        </div>
+        <div class="q-actions">
+          <button class="icon-btn" id="btn-flag" onclick="toggleFlag()">🚩 Flag</button>
+          <button class="icon-btn" onclick="toggleNote()">📝 Note</button>
+        </div>
+      </div>
+
+      <div class="q-text" id="q-text">Loading question...</div>
+      <div id="q-svg-container"></div>
+      <div class="options-list" id="options-list"></div>
+      <div id="rationale-container"></div>
+
+      <div class="notes-box" id="notes-box">
+        <textarea id="note-input" placeholder="Write your personal study note for this question..." oninput="saveNote(this.value)"></textarea>
+      </div>
+
+      <div class="nav-bar">
+        <button class="nav-btn back" id="btn-back" onclick="goPrev()">
+          <span class="arrow-float-l">←</span> Back
+        </button>
+        <button class="nav-btn submit" id="btn-submit" onclick="submitAnswer()">
+          Submit Answer ✨
+        </button>
+        <button class="nav-btn next" id="btn-next" onclick="goNext()">
+          Next <span class="arrow-float-r">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="results-view" style="display:none;"></div>
+</main>
+
+<!-- Adorable 4-Second Animated Rank Glance Overlay -->
+<div id="rank-glance" onclick="closeRankGlance()">
+  <div class="rank-card">
+    <div class="rank-mascot" id="rg-mascot">🌟</div>
+    <div class="rank-status ok" id="rg-status">Awesome Job!</div>
+    <div class="rank-title" id="rg-title">Pediatric Explorer</div>
+    <div class="rank-phrase" id="rg-phrase">Keep shining, future nurse!</div>
+    <div class="rank-stats">
+      <div class="rank-stat"><b id="rg-streak">1 🔥</b><span>Streak</span></div>
+      <div class="rank-stat"><b id="rg-acc">100%</b><span>Accuracy</span></div>
+      <div class="rank-stat"><b id="rg-pts">+10</b><span>Points</span></div>
+    </div>
+    <div class="rank-timer-bar"><div class="rank-timer-fill" id="rg-fill"></div></div>
+    <div class="rank-skip">Tap anywhere to continue immediately</div>
+  </div>
+</div>
+
+<!-- Animated Copyright Banner -->
+<div id="amer-banner">
+  <span>©</span>
+  <span class="amer-name">AMER</span>
+  <span class="amer-heart" aria-label="beating dancing floating heart">❤️</span>
+  <span class="amer-name">ALSHARIF</span>
+</div>
+
+<!-- Question Grid Drawer -->
+<div class="drawer-backdrop" id="grid-drawer" onclick="if(event.target===this)closeGrid()">
+  <div class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3 style="margin:0;">Question Navigator</h3>
+      <button class="chip-btn" onclick="closeGrid()">✕ Close</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:0.74rem;font-weight:700;">
+      <span style="color:#10b981;">● Correct</span>
+      <span style="color:#ef4444;">● Wrong</span>
+      <span style="color:#f59e0b;">● Flagged</span>
+    </div>
+    <div class="q-grid" id="q-grid"></div>
+  </div>
+</div>
+
+<footer>
+  <a onclick="triggerAmerBanner()">© AMER ❤️ ALSHARIF</a>
+</footer>
+
+<script>
+/* =========================================================
+   COMPLETE 127 UNIQUE MCQs (ZERO OMISSIONS, ZERO DUPLICATES)
+   ========================================================= */
+const RAW_MCQS = [
+  // Section 1: Problems of the Newborn (1-7)
+  {id:1,sec:"Problems of the Newborn",q:"A nurse is teaching a student about head-size problems in newborns. Which statement correctly describes the difference between microcephaly and craniostenosis?",o:["Microcephaly is early closure of sutures; craniostenosis is a small head","Microcephaly is a small head; craniostenosis is early closure of sutures","Microcephaly is an enlarged head; craniostenosis is a small head","Both mean early closure of sutures"],a:1,r:"Microcephaly = small head size (autosomal disorder or chromosomal abnormality such as Down syndrome). Craniostenosis = premature closure of one or more cranial sutures at birth."},
+  {id:2,sec:"Problems of the Newborn",q:"A nurse is caring for a newborn with forceps-related erythema and abrasions (soft tissue injury). Which nursing actions are appropriate?",o:["Assess and record the injury; apply warm compresses; reassure the parents","Assess the injury; keep the area aseptic; delay the explanation until discharge","Assess and record the injury; keep the area aseptic; explain and reassure the parents","Cover the area with a tight dressing; reassure the parents; omit documentation"],a:2,r:"Nursing care is directed toward assessing the injury and recording an accurate description in writing (location, color, size, shape); maintaining asepsis of the area to prevent additional skin breakdown and infection; and explaining the cause and treatment and reassuring the parents."},
+  {id:3,sec:"Problems of the Newborn",q:"A nurse is caring for a newborn with a scalp injury (caput succedaneum or cephalhematoma). Which nursing care is appropriate?",o:["Assess and observe for infection and shock; apply a pressure bandage","Assess and observe for infection and shock; aspirate the swelling","Assess the swelling; apply warm compresses; keep the area aseptic","Assess and observe for infection and shock; keep the area aseptic"],a:3,r:"Nursing care is directed toward assessment and observation of the common scalp injuries; vigilance for associated complications such as infection; careful monitoring for signs of hemodynamic instability and shock; and maintaining asepsis of the area to prevent additional skin breakdown and infection (birth-injury nursing management)."},
+  {id:4,sec:"Problems of the Newborn",q:"A mother is worried about a rash that appeared on her newborn on the second day of life (erythema toxicum neonatorum). What should the nurse tell her?",o:["It is benign and temporary; no treatment is needed","It is benign and temporary; apply a topical steroid","It is benign but lasts about 2 months; no treatment is needed","It is a viral infection; start acyclovir"],a:0,r:"Erythema toxicum neonatorum (flea-bite dermatitis / newborn rash) is a benign, self-limiting eruption that usually appears within the first 2 days of life and lasts about 5 to 7 days. No treatment is necessary; parents need to be reassured of its benign and transient nature."},
+  {id:5,sec:"Problems of the Newborn",q:"A newborn who received antibiotics has white patches on the tongue and cheeks that bleed when wiped. What is the likely problem?",o:["Oral thrush caused by a virus","Oral thrush (Candida albicans)","Milk curds that wipe off easily","Erythema toxicum neonatorum"],a:1,r:"Oral candidiasis (thrush) is characterized by white adherent patches on the tongue, palate and inner cheeks that bleed when removed. It appears when the oral flora is altered by antibiotic therapy or poor hand washing by the caregiver. Causative agent: Candida albicans (fungus)."},
+  {id:6,sec:"Problems of the Newborn",q:"A nurse is teaching the mother of an infant with oral thrush. Which instruction is appropriate?",o:["Rinse the mouth with plain water after feeds before the medication; boil nipples and bottles for 5 minutes","Apply the medication first, then rinse the mouth with plain water; boil nipples and bottles for 20 minutes","Rinse the mouth with plain water after feeds before the medication; boil nipples and bottles for 20 minutes","Scrub the patches off before each feed; boil pacifiers once a week"],a:2,r:"Apply the medication to the affected areas as prescribed; rinse the neonate's mouth with plain water after each feeding before applying the medication; boil reusable nipples and bottles for at least 20 minutes after washing; boil pacifiers at least 20 minutes once daily. For candidiasis in the diaper area, keep the area clean and dry."},
+  {id:7,sec:"Problems of the Newborn",q:"A nurse notes Mongolian blue spots on a newborn's back. What is the appropriate nursing action?",o:["Refer the infant for laser removal; reassure the parents","Apply a topical medication; reassure the parents","Treat as a birth injury; observe for infection","No therapy is needed; reassure the parents of their benign nature"],a:3,r:"Mongolian spots are an example of a birthmark; they involve no therapy other than reassurance to the parents of the benign nature of these discolorations. Birthmarks, especially on the face, are upsetting to parents and need an explanation."},
+
+  // Section 2: High-Risk Neonates (8-12)
+  {id:8,sec:"High-Risk Neonates",q:"A nurse is documenting a newborn whose weight falls below the 10th percentile on the growth chart. Which classification applies?",o:["SGA","AGA","LGA","Preterm"],a:0,r:"SGA (small for gestational age). AGA = between the 10th and 90th percentile; LGA = above the 90th percentile."},
+  {id:9,sec:"High-Risk Neonates",q:"A nurse admits a newborn with a birth weight of 1200 g. Which is the most specific classification?",o:["LBW","VLBW","ELBW","MLBW"],a:1,r:"VLBW (very low birth weight). LBW < 2500 g; ELBW < 1000 g; moderately low birth weight (MLBW) 1500-2500 g."},
+  {id:10,sec:"High-Risk Neonates",q:"A nurse is caring for a preterm infant with low weight. Which problem is related to the infant's small size?",o:["Apnea and respiratory distress syndrome","Hypoglycemia","Temperature instability (hypothermia)","Intracranial hemorrhage"],a:2,r:"Temperature instability - hypothermia (body temperature below 36.3 C axillary)."},
+  {id:11,sec:"High-Risk Neonates",q:"A newborn becomes jaundiced during the first 24 hours of life. Which type of jaundice should the nurse suspect?",o:["Physiologic jaundice","Breastfeeding-associated jaundice","Breast milk jaundice","Hemolytic disease"],a:3,r:"Hemolytic disease (blood-antigen incompatibility; bilirubin rises > 5 mg/dl/day). Physiologic jaundice starts after 24 hours; breastfeeding-associated jaundice on the 3rd-4th day; breast-milk jaundice on the 4th day."},
+  {id:12,sec:"High-Risk Neonates",q:"A nurse is reviewing early-onset neonatal sepsis with a student. When does it start, and how is it acquired?",o:["Before 72 hours, from the mother at birth","After 72 hours, from the hospital","Before 72 hours, from the hospital","After 72 hours, from the mother at birth"],a:0,r:"Before 72 hours of life (usually detected in the first 24 h); infection is acquired from the mother during birth. Late-onset sepsis starts after 72 hours."},
+
+  // Section 3: Respiratory Dysfunction (13-17)
+  {id:13,sec:"Respiratory Dysfunction",q:"A mother asks why her toddler with a cold has fluid in the middle ear. What is the best explanation by the nurse?",o:["The eustachian tube is blocked by enlarged palatine tonsils","The eustachian tube is blocked by edema","The eustachian tube is blocked by thick earwax","The tympanic membrane ruptures first"],a:1,r:"The eustachian tube is blocked by edema from URIs, allergic rhinitis or hypertrophic adenoids, so purulent fluid collects in the middle ear."},
+  {id:14,sec:"Respiratory Dysfunction",q:"A mother of an infant with recurrent otitis media asks how to reduce ear infections when bottle feeding. What should the nurse advise?",o:["Hold the infant upright; prop the bottle","Feed the infant supine; never prop the bottle","Hold the infant upright; never prop the bottle","Feed the infant supine; prop the bottle"],a:2,r:"Hold the infant upright for feeding; never prop the bottle (pooling of milk when the child is supine)."},
+  {id:15,sec:"Respiratory Dysfunction",q:"A nurse is caring for a child with untreated otitis media. Which complication should the nurse anticipate?",o:["Meniere disease","Otosclerosis","Visual loss","Hearing loss"],a:3,r:"Hearing loss (functional) and structural complications: tympanic membrane perforation, retraction, tympanosclerosis, cholesteatoma, meningitis."},
+  {id:16,sec:"Respiratory Dysfunction",q:"A child is admitted with acute epiglottitis. Which action should the nurse avoid?",o:["Put a tongue blade in the mouth","Keep the child calm","Have airway equipment ready","Give humidified oxygen"],a:0,r:"Do NOT put a tongue blade in the mouth / do not look into the throat - it may make the epiglottis spasm and close the airway. Keep child quiet, humidified oxygen, emergency airway equipment ready, IV antibiotics (ceftriaxone/cefotaxime + vancomycin)."},
+  {id:17,sec:"Respiratory Dysfunction",q:"A 3-year-old is diagnosed with bacterial pneumonia. Which drug should the nurse expect as first-line treatment?",o:["Erythromycin","Amoxicillin","Ceftriaxone IM","Amoxicillin-clavulanate"],a:1,r:"Inflammation of the pulmonary parenchyma. Amoxicillin 90 mg/kg/day in 2-3 doses; S. pneumoniae is the most common bacterial pathogen; prevention with pneumococcal conjugate vaccine (PCV13)."},
+
+  // Section 4: Gastrointestinal Disorders (18-23)
+  {id:18,sec:"Gastrointestinal Disorders",q:"A child's diet provides adequate calories but is deficient in protein. Which condition should the nurse suspect?",o:["Marasmus","Marasmic kwashiorkor","Kwashiorkor","Rickets"],a:2,r:"Kwashiorkor: thin wasted extremities with a prominent abdomen (edema / ascites); first child weaned when the next baby is born."},
+  {id:19,sec:"Gastrointestinal Disorders",q:"A child has a general deficiency of both calories and protein. Which condition should the nurse suspect?",o:["Kwashiorkor","Failure to thrive","Celiac disease","Marasmus"],a:3,r:"Marasmus: gradual wasting and atrophy of body tissues, especially subcutaneous fat. Marasmic kwashiorkor shows both (edema, severe wasting, stunted growth)."},
+  {id:20,sec:"Gastrointestinal Disorders",q:"A nurse is teaching about acute diarrhea in children. What is the most important cause of gastroenteritis?",o:["Infection","Food allergy","Lactose intolerance","Antibiotic therapy"],a:0,r:"Infection - viral (rotavirus, norovirus), bacterial (Salmonella, Shigella, E. coli) or parasitic."},
+  {id:21,sec:"Gastrointestinal Disorders",q:"A mother asks how to prevent gastroenteritis in her children. What should the nurse advise?",o:["Hand washing only; any water is safe","Proper hand hygiene and safe food and water","Safe water only; hand washing is not needed","Give prophylactic antibiotics"],a:1,r:"Hand hygiene / proper hand washing, protect the water supply from contamination, careful food preparation, isolation of infected persons; when traveling drink bottled water only."},
+  {id:22,sec:"Gastrointestinal Disorders",q:"A child is admitted with severe diarrhea and dehydration. Which nursing diagnosis is appropriate?",o:["Impaired skin integrity","Imbalanced nutrition: less than body requirements","Fluid volume deficit","Fluid volume excess"],a:2,r:"Fluid volume deficit (with possible electrolyte imbalance): sunken fontanelle and eyes, loss of skin turgor, dry mucous membranes, rapid thready pulse, lethargy. Severe dehydration (> 9%) is treated with IV fluids (Ringer lactate 40 ml/kg until pulse and consciousness return)."},
+  {id:23,sec:"Gastrointestinal Disorders",q:"A preterm infant in the NICU has feeding intolerance and the nurse suspects necrotizing enterocolitis (NEC). Which findings should the nurse expect?",o:["Projectile vomiting and olive-shaped mass","Currant-jelly stool with sausage-shaped mass","Delayed meconium passage with ribbon-like stool","Distended abdomen, residuals, bloody stool"],a:3,r:"Distended abdomen, gastric residuals and blood in the stool; lethargy, poor feeding, vomiting (bile-stained), apnea, hypothermia. Greatest risk factor: prematurity."},
+
+  // Section 5: Cardiovascular Dysfunction (24-31)
+  {id:24,sec:"Cardiovascular Dysfunction",q:"A child with heart failure needs a drug to strengthen the heart. Which medication improves contractility?",o:["Digoxin","Furosemide","Captopril","Spironolactone"],a:0,r:"Digoxin (digitalis glycoside). ACE inhibitors reduce afterload; diuretics remove fluid and sodium."},
+  {id:25,sec:"Cardiovascular Dysfunction",q:"A nurse is about to give digoxin to an infant with heart failure. Which action should the nurse take first?",o:["Check the blood pressure for one full minute","Check the apical pulse for one full minute","Check the radial pulse for 15 seconds","Check the serum sodium level"],a:1,r:"Check the apical pulse for 1 full minute. Hold the dose if pulse < 90-110/min in infants and young children, or < 70/min in older children."},
+  {id:26,sec:"Cardiovascular Dysfunction",q:"A child receiving digoxin develops toxicity. Which findings should the nurse anticipate?",o:["Tachycardia and vomiting","Bradycardia and diarrhea","Bradycardia and vomiting","Hypotension and rash"],a:2,r:"Bradycardia and vomiting. If in doubt, seek the practitioner's advice before the next dose; if toxicity is suspected, check the digoxin level."},
+  {id:27,sec:"Cardiovascular Dysfunction",q:"A child is receiving digoxin and a diuretic. Which electrolyte change increases the risk of digoxin toxicity?",o:["Rise in serum potassium","Fall in serum sodium","Rise in serum calcium","Fall in serum potassium (hypokalemia)"],a:3,r:"A fall in serum potassium (hypokalemia). Normal range 3.5-5.5 mmol/L. High potassium diminishes digoxin's effect."},
+  {id:28,sec:"Cardiovascular Dysfunction",q:"A child with heart failure is started on a drug to lower the afterload. Which medications should the nurse expect?",o:["ACE inhibitors (captopril, enalapril, lisinopril)","Digoxin","Furosemide","Spironolactone"],a:0,r:"ACE inhibitors: captopril (Capoten), enalapril (Vasotec), lisinopril. Side effects: hypotension, renal dysfunction, hyperkalemia, cough. Nurse monitors BP before and after the dose."},
+  {id:29,sec:"Cardiovascular Dysfunction",q:"A child with heart failure takes a potassium-losing diuretic. Which food advice should the nurse give the mother?",o:["Restrict fruits and vegetables","Encourage potassium-rich foods such as bananas","Encourage high-sodium foods","Encourage a low-potassium diet"],a:1,r:"Furosemide (Lasix), chlorothiazide (Diuril), spironolactone (Aldactone). With potassium-losing diuretics encourage potassium-rich foods (bananas, oranges, whole grains, legumes, leafy vegetables)."},
+  {id:30,sec:"Cardiovascular Dysfunction",q:"A student nurse asks for the definition of heart failure. Which statement is correct?",o:["Failure of the lungs to oxygenate the blood","An abnormal opening between the heart chambers","The heart cannot pump enough blood for body needs","Inflammation of the heart after streptococcal infection"],a:2,r:"The inability of the heart to pump an adequate amount of blood to the systemic circulation at normal filling pressures to meet the body's metabolic demands."},
+  {id:31,sec:"Cardiovascular Dysfunction",q:"A nurse is teaching new parents about congenital heart defects. How are these defects classified by their effect on blood flow?",o:["Cyanotic, acyanotic and mixed","Right-sided, left-sided and bilateral","Congenital, acquired and rheumatic","Increased, decreased or mixed pulmonary flow, and obstruction"],a:3,r:"Increased pulmonary blood flow (ASD, VSD, AV canal, PDA); obstruction to blood flow out of the heart (coarctation, aortic and pulmonary stenosis); decreased pulmonary blood flow (tetralogy of Fallot, tricuspid atresia); mixed blood flow (TGA, TAPVC, truncus arteriosus, HLHS)."},
+
+  // Section 6: Central Nervous System Disorders (32-44)
+  {id:32,sec:"Central Nervous System Disorders",q:"A child with fever and suspected meningitis is admitted. Which test confirms the diagnosis?",o:["Lumbar puncture","CT scan of the head","Blood culture","Complete blood count"],a:0,r:"Lumbar puncture (culture and sensitivity of CSF). CT before LP if raised ICP is suspected; a serum glucose sample is drawn to compare with the CSF glucose."},
+  {id:33,sec:"Central Nervous System Disorders",q:"A nurse examines a child with fever and a stiff neck. Which signs help confirm meningitis?",o:["Chvostek and Trousseau signs","Kernig and Brudzinski signs","Babinski and Moro signs","Murphy and McBurney signs"],a:1,r:"Kernig and Brudzinski signs positive, nuchal rigidity (resists neck flexion), fever, headache, photophobia, vomiting."},
+  {id:34,sec:"Central Nervous System Disorders",q:"An 8-month-old with fever and irritability is suspected of having meningitis. Which finding should the nurse expect?",o:["Sunken fontanel","Premature closure of the fontanel","Bulging or tense fontanel","Flat fontanel with bradycardia"],a:2,r:"Bulging or tense fontanel, high-pitched cry, irritability, fever or hypothermia, poor feeding, vomiting, seizures. Neonates: refuse feeds, poor sucking, poor tone, poor cry."},
+  {id:35,sec:"Central Nervous System Disorders",q:"A nurse is reviewing the causes of meningitis by age. In which age group are group B streptococcus and E. coli the leading causes?",o:["Infants older than 3 months","Preschool children","Adolescents","Neonates"],a:3,r:"Neonates (neonatal meningitis). Meningococcal meningitis is the only type readily transmitted by droplets."},
+  {id:36,sec:"Central Nervous System Disorders",q:"A nurse is caring for a child with meningitis. Which position should the nurse maintain?",o:["No pillow; head of bed slightly raised","One pillow under the head","Flat with the head turned to the side","Head of bed raised 90 degrees"],a:0,r:"Keep the child without a pillow under the head (head of bed slightly elevated) because of nuchal rigidity; quiet room with minimal stimuli; avoid lifting the head; prevent falls and seizure injury."},
+  {id:37,sec:"Central Nervous System Disorders",q:"A child arrives at the ER with signs of bacterial meningitis. What is the nurse's priority intervention?",o:["Obtain the lumbar puncture result first","Start antibiotic therapy","Give antipyretics and observe","Start isolation precautions only"],a:1,r:"Start antimicrobial (antibiotic) therapy and isolation precautions; also maintain hydration and ventilation, reduce ICP, control seizures and temperature."},
+  {id:38,sec:"Central Nervous System Disorders",q:"A child suddenly has a seizure in the playroom. What is the best nursing action?",o:["Hold the child firmly to stop the movements","Place a padded tongue blade between the teeth","Ease the child to the floor on the side","Give oral fluids once movements stop"],a:2,r:"Stay calm and stay with the child, prevent injury, ease the child to the floor on the side (keeps airway patent), observe and document the episode, take vital signs afterwards."},
+  {id:39,sec:"Central Nervous System Disorders",q:"A school-age child with epilepsy has a seizure. Which position is most important for the nurse to maintain?",o:["Supine with the head flexed","Prone","Semi-Fowler's","Side-lying"],a:3,r:"Side-lying position to facilitate drainage and maintain a patent airway."},
+  {id:40,sec:"Central Nervous System Disorders",q:"A 4-month-old has a rapidly enlarging head, and the nurse suspects hydrocephalus. Which finding supports this?",o:["Large head, tense fontanel, setting-sun sign","Small head with early fontanel closure","Sunken fontanel with poor skin turgor","Bulging fontanel with fever and stiff neck"],a:0,r:"Enlarged head with tense anterior fontanel, dilated scalp veins, setting-sun sign, frontal bossing, cracked-pot sound (Macewen sign). Cause: imbalance of CSF production and absorption."},
+  {id:41,sec:"Central Nervous System Disorders",q:"An infant returns from surgery after shunt placement for hydrocephalus. In which position should the nurse place the infant?",o:["On the operated side","On the unoperated side","Supine on the shunt valve","Prone with the head down"],a:1,r:"On the unoperated side (to avoid pressure on the shunt valve); child remains flat to avoid too-rapid reduction of intracranial fluid. Watch for signs of infection or shunt obstruction (increased ICP)."},
+  {id:42,sec:"Central Nervous System Disorders",q:"A nurse is caring for two newborns, one with a meningocele and one with a myelomeningocele. What is the difference?",o:["Meningocele contains nerves; myelomeningocele has meninges only","Both contain nerves and are visible","Meningocele has no nerves; myelomeningocele contains nerves","Both are hidden defects covered with skin"],a:2,r:"Meningocele = sac contains meninges and spinal fluid, NO neural elements. Myelomeningocele (meningomyelocele) = meninges, spinal fluid AND nerves. Both are spina bifida cystica (visible); occulta is not visible."},
+  {id:43,sec:"Central Nervous System Disorders",q:"A newborn has an unrepaired spina bifida sac. Which position should the nurse use?",o:["Supine with the head turned to one side","Side-lying","Semi-prone with a pillow","Prone"],a:3,r:"Prone position (head turned to one side for feeding) to minimize tension on the sac and the risk of trauma. Use a pressure-reducing mattress for the knees and ankles."},
+  {id:44,sec:"Central Nervous System Disorders",q:"A newborn with myelomeningocele is waiting for surgery. What is the best nursing intervention for the sac?",o:["Keep it moist with a sterile, nonadherent dressing","Apply a dry sterile dressing and change it daily","Cover the sac with plastic wrap and tape","Apply antibiotic powder to the sac"],a:0,r:"Keep it moist with a sterile, nonadherent dressing (changed every 2-4 hours), protect the covering from trauma, inspect for leaks and infection; use an incubator or radiant warmer without clothing; no diaper until healed."},
+
+  // Section 7: Hematological Dysfunction (45-56)
+  {id:45,sec:"Hematological Dysfunction",q:"An infant who drinks a lot of cow's milk and eats few solids has iron deficiency anemia. What is the most likely cause?",o:["Excess intake of iron-fortified formula","Excessive cow's milk with delayed solid foods","Early introduction of solid foods","High vitamin C intake"],a:1,r:"Inadequate iron supply: excessive cow's milk with delayed solid foods (milk baby), rapid growth, low iron stores at birth (prematurity, low birth weight), blood loss, poor absorption."},
+  {id:46,sec:"Hematological Dysfunction",q:"A 10-month-old is suspected of having iron deficiency anemia. Which manifestations should the nurse expect?",o:["Pale with frontal bossing and hepatosplenomegaly","Thin and cyanotic with clubbing","Chubby and pale, prone to infection","Jaundiced with hand-foot swelling"],a:2,r:"Chubby and pale (porcelain-like) infant, poor muscle development, prone to infection, irritability, tachycardia, fatigue."},
+  {id:47,sec:"Hematological Dysfunction",q:"A school-age child with iron deficiency anemia is examined. Which nail change is typical?",o:["Clubbing","Pitting nails","White lines (Mees lines)","Koilonychia (spoon nails)"],a:3,r:"Koilonychia (concave 'spoon' nails). Glossitis and angular stomatitis are also seen in iron deficiency anemia."},
+  {id:48,sec:"Hematological Dysfunction",q:"A child is newly diagnosed with iron deficiency anemia. What is the most important management?",o:["Increase iron through diet and oral iron supplements","Packed red cell transfusion","Parenteral iron for all children","Folic acid supplementation"],a:0,r:"Increase iron intake through diet (iron-fortified formula/cereal, liver, dark leafy vegetables, legumes) and oral iron supplements (3-6 mg/kg/day elemental iron in 2-3 divided doses between meals)."},
+  {id:49,sec:"Hematological Dysfunction",q:"A nurse is teaching a mother who will give her child oral iron. Which food or drink should she give with it?",o:["Milk","Vitamin C (orange juice)","Tea","Antacids"],a:1,r:"Vitamin C - citrus fruit or orange juice (ascorbic acid) facilitates the absorption of iron."},
+  {id:50,sec:"Hematological Dysfunction",q:"A nurse teaches a mother to give liquid iron through a straw or syringe. What is the reason?",o:["Liquid iron can irritate the esophagus","It improves iron absorption","Liquid iron can stain the teeth","It prevents vomiting"],a:2,r:"Liquid iron stains the teeth. Stools will turn tarry green or black (expected). Continue iron for 2-3 months after blood values normalize."},
+  {id:51,sec:"Hematological Dysfunction",q:"A child is diagnosed with sickle cell anemia. How should the nurse explain what happens to the red cell?",o:["The red cell becomes small and pale","The red cell clumps with platelets","The red cell is destroyed by antibodies","It becomes sickle-shaped and blocks vessels"],a:3,r:"Abnormal hemoglobin S changes shape under dehydration, acidosis, hypoxia or fever: the cell becomes sickle-shaped, blocks the microcirculation (vaso-occlusion) and causes ischemia. Autosomal: both parents carriers = 25% chance each pregnancy."},
+  {id:52,sec:"Hematological Dysfunction",q:"A child with sickle cell anemia is admitted. Which crisis is the best known, and what is its main symptom?",o:["Vaso-occlusive crisis with pain","Aplastic crisis with pallor","Splenic sequestration with abdominal enlargement","Hyperhemolytic crisis with jaundice"],a:0,r:"Vaso-occlusive crisis (painful episode): pain, hand-and-foot syndrome (dactylitis), abdominal pain, priapism, stroke."},
+  {id:53,sec:"Hematological Dysfunction",q:"A child with sickle cell anemia arrives at the ER in a crisis. What is the nurse's first priority?",o:["Apply cold compresses","Give IV fluids and hydration","Restrict fluids","Give iron supplements"],a:1,r:"IV fluids / hydration, oxygen, bed rest, analgesia. Do NOT apply cold compresses (vasoconstriction). Hydration prevents sickling."},
+  {id:54,sec:"Hematological Dysfunction",q:"A child with thalassemia who has had repeated transfusions develops iron overload. Which treatment should the nurse expect?",o:["Iron supplements","Vitamin C megadoses","Chelation therapy with deferoxamine","Erythropoietin therapy"],a:2,r:"Chelation therapy: deferoxamine (Desferal, IV/subcutaneous, 12-14 h by pump), deferasirox and deferiprone (oral). Vitamin C is given orally only while on deferoxamine in ascorbate-depleted patients."},
+  {id:55,sec:"Hematological Dysfunction",q:"The parents of a child with thalassemia ask how it is inherited. What should the nurse explain?",o:["Autosomal dominant; one parent affected","X-linked recessive; mother is a carrier","Autosomal recessive; only one parent must be a carrier","Autosomal recessive; both parents must be carriers"],a:3,r:"Autosomal recessive: both parents must be carriers (heterozygous / trait) to produce a child with thalassemia major (Cooley anemia)."},
+  {id:56,sec:"Hematological Dysfunction",q:"A nurse assesses a child with thalassemia major. Which findings should the nurse expect?",o:["Severe anemia, frontal bossing, malar eminences, enlarged spleen","Hand-foot syndrome and priapism","Chubby, pale and spoon nails","Petechiae and bleeding gums"],a:0,r:"Severe anemia, bone and facial changes - enlarged head, frontal and parietal bossing, prominent malar eminences, flat nasal bridge, enlarged maxilla - hepatosplenomegaly, bronzed complexion, small stature."},
+
+  // Section 8: Renal Dysfunction (57-67)
+  {id:57,sec:"Renal Dysfunction",q:"A child has acute poststreptococcal glomerulonephritis (AGN). Which infection usually precedes it?",o:["Group B streptococcal infection","Group A beta-hemolytic streptococcal infection","Staphylococcus aureus infection","Viral hepatitis"],a:1,r:"An antecedent infection with certain strains of group A beta-hemolytic streptococci (immune-complex disease), mostly in school-age children."},
+  {id:58,sec:"Renal Dysfunction",q:"A nurse is assessing a child with glomerulonephritis. Which color of urine should the nurse expect?",o:["Frothy pale urine","Bright red urine with clots","Cola-colored urine","Clear yellow urine"],a:2,r:"Cola-colored / smoky brown / tea-colored urine, with oliguria, periorbital edema and hypertension."},
+  {id:59,sec:"Renal Dysfunction",q:"A nurse is monitoring a child with acute glomerulonephritis. Which change in urine output should the nurse expect?",o:["Polyuria","Anuria","Nocturnal enuresis","Oliguria"],a:3,r:"Oliguria, edema, hypertension, hematuria and proteinuria (hematuria, increased specific gravity)."},
+  {id:60,sec:"Renal Dysfunction",q:"A child with glomerulonephritis is being discharged. Which dietary instruction is most appropriate?",o:["No added salt","High-protein, high-sodium diet","Fluid restriction and high-potassium foods","Protein-restricted diet for all children"],a:0,r:"No added salt (sodium and water restriction); restrict potassium during oliguria; regular diet otherwise. Weigh daily, record intake and output."},
+  {id:61,sec:"Renal Dysfunction",q:"A nurse is admitting a child with nephrotic syndrome. Which definition describes this condition?",o:["Hematuria, hypertension and oliguria","Proteinuria, low albumin, high lipids, edema","Proteinuria and hypoalbuminemia without edema","Dysuria, fever and flank pain"],a:1,r:"Massive proteinuria, hypoalbuminemia, hyperlipidemia and edema; about 80% of cases are minimal change nephrotic syndrome (MCNS)."},
+  {id:62,sec:"Renal Dysfunction",q:"A child is admitted with nephrotic syndrome. Which nursing diagnosis is the priority?",o:["Impaired urinary elimination","Deficient fluid volume","Risk for infection","Hyperthermia"],a:2,r:"Risk for infection (the child is more susceptible to infection - cellulitis, pneumonia, peritonitis, sepsis). Protect from infected visitors/roommates."},
+  {id:63,sec:"Renal Dysfunction",q:"A nurse is caring for a child with a cardiac condition and a child with a renal condition, both with edema. Which dietary measure is common to both?",o:["Fluid restriction only","Low-protein diet","High-potassium foods","No salt (sodium) added"],a:3,r:"No salt (sodium) added because sodium holds water; restrict fluids during the edema phase (HF: fluid restriction; nephrotic: salt/fluid restricted)."},
+  {id:64,sec:"Renal Dysfunction",q:"A toddler has painless swelling of the scrotum. Which statement defines a hydrocele?",o:["Fluid in the scrotum causing painless swelling","Failure of the testes to descend","Urethral opening on the underside of the penis","Twisting of the spermatic cord with severe pain"],a:0,r:"Peritoneal fluid in the scrotum between the layers of the tunica vaginalis: the most common cause of painless scrotal swelling; usually resolves by 12 months."},
+  {id:65,sec:"Renal Dysfunction",q:"A boy is going home after hydrocele surgery or orchiopexy. Which toys or activities should the nurse tell the parents to avoid?",o:["Reading and coloring","Straddle (riding) toys","Puzzles","Board games"],a:1,r:"Straddle toys (riding toys) are avoided for 2-4 weeks; strenuous activities in older boys may be avoided for 1 month."},
+  {id:66,sec:"Renal Dysfunction",q:"A mother brings her 1-month-old boy with hypospadias and asks for circumcision. What should the nurse say?",o:["Circumcise now to prevent infection","Circumcise at 12 months","Avoid circumcision","Circumcise under local anesthesia in the clinic"],a:2,r:"Avoid circumcision: neonatal circumcision should be avoided in hypospadias. The preferred time for surgical repair is 6-12 months. Avoid tub baths until the catheter is removed."},
+  {id:67,sec:"Renal Dysfunction",q:"Parents of a boy with undescended testes or hypospadias want circumcision now. Which education should the nurse give?",o:["Circumcise now to prevent infection","Circumcise at the next visit","Circumcise only after puberty","Postpone until the surgical correction"],a:3,r:"Avoid / postpone circumcision until the surgical correction is done."},
+
+  // Section 9: Musculoskeletal Dysfunction (68-83)
+  {id:68,sec:"Musculoskeletal Dysfunction",q:"A mother asks why bone healing is faster in children. What is the best explanation by the nurse?",o:["Thickened periosteum and generous blood supply","Thin periosteum and rich blood supply","Thickened periosteum and poor blood supply","Increased calcium intake and weight bearing"],a:0,r:"Thickened periosteum and generous blood supply. The younger the child the faster: neonate 2-3 weeks, early childhood 4, later childhood 6-8, adolescence 8-12 weeks."},
+  {id:69,sec:"Musculoskeletal Dysfunction",q:"A nurse is preparing a child for immobilization of a fracture. Which three types of casts are used?",o:["Upper extremity, lower extremity and body cast","Upper extremity, lower extremity and spica","Short arm, short leg and cervical","Arm, leg and shoulder only"],a:1,r:"Upper extremity (wrist/elbow), lower extremity (ankle/knee) and spica (hip and knee)."},
+  {id:70,sec:"Musculoskeletal Dysfunction",q:"A nurse is teaching the parents of a child going home in a cast. What should the nurse teach about cast care?",o:["Elevate, keep dry, lift a wet cast with fingertips","Elevate, keep dry, put powder inside the cast","Elevate, keep dry, lift wet cast with palms","Keep the limb dependent and cover a wet cast with plastic"],a:2,r:"Elevate the limb, expose a wet plaster cast to air and lift it with the palms only, check fingers/toes for swelling, color, movement and sensation, keep the cast dry, never put anything inside it, pad rough edges."},
+  {id:71,sec:"Musculoskeletal Dysfunction",q:"A child in a cast cries all the time, and the parents say it has been an hour. What should the nurse do first?",o:["Give an analgesic and reassess in 1 hour","Check the cast for cracks and soiling","Reassure the parents and re-check later","Perform a neurovascular assessment"],a:3,r:"Neurovascular assessment (pain, color, swelling, pulses, movement, sensation distal to the cast) and contact the health care provider if there is swelling or discoloration of the fingers or toes."},
+  {id:72,sec:"Musculoskeletal Dysfunction",q:"An infant has torticollis (wry neck) with the neck flexed and the head tilted to one side. Which treatment is given first?",o:["Gentle stretching exercises","Surgical release of the SCM muscle","Immobilize the neck with a collar","Apply heat and massage the SCM muscle"],a:0,r:"Gentle stretching exercises taught to the family; surgery (release of sternocleidomastoid) at 12-18 months if exercises fail."},
+  {id:73,sec:"Musculoskeletal Dysfunction",q:"A nurse examines a school-age child whose back has an S-shaped curve. Which spinal deformity should the nurse suspect?",o:["Kyphosis","Scoliosis","Lordosis","Torticollis"],a:1,r:"Scoliosis - lateral curvature with rotation (uneven shoulders, flank and hips; rib hump). Screened with the Adams test and scoliometer; diagnosed by radiograph with the Cobb angle."},
+  {id:74,sec:"Musculoskeletal Dysfunction",q:"A mother is worried about her toddler's curved lower back. Which statement about lordosis is correct?",o:["Lordosis is a lateral curve of the spine","Hyperlordosis in toddlers needs bracing","Hyperlordosis is a normal finding in toddlers","Lordosis is a convex curve of the thoracic spine"],a:2,r:"Hyperlordosis is a normal observation in toddlers; in older children it is associated with obesity, hip flexion contractures or SCFE."},
+  {id:75,sec:"Musculoskeletal Dysfunction",cast:"LLC",q:"Which type of cast is shown in the picture?",o:["Short leg cast (SLC)","Short arm cast (SAC)","Full spica cast","Long leg cast (LLC)"],a:3,r:"Long leg cast (LLC) - lower-extremity cast (Fig. 33.4, types of casts)."},
+  {id:76,sec:"Musculoskeletal Dysfunction",cast:"SLC",q:"A child returns from the orthopedic clinic with the cast shown. Which type of cast is it?",o:["Short leg cast (SLC)","Long leg cast (LLC)","Bilateral LLC","Single spica cast"],a:0,r:"Short leg cast (SLC) - lower-extremity cast that immobilizes the ankle (Fig. 33.4)."},
+  {id:77,sec:"Musculoskeletal Dysfunction",cast:"SAC",q:"A school-age boy has the cast shown after a forearm injury. Which type of cast is it?",o:["Long arm cast (LAC)","Short arm cast (SAC)","Shoulder spica cast","Short leg cast (SLC)"],a:1,r:"Short arm cast (SAC) - upper-extremity cast to immobilize the wrist (Fig. 33.4)."},
+  {id:78,sec:"Musculoskeletal Dysfunction",cast:"LAC",q:"A nurse is caring for the child shown. Which type of cast is applied?",o:["Short arm cast (SAC)","Shoulder spica cast","Long arm cast (LAC)","1 1/2 spica cast"],a:2,r:"Long arm cast (LAC) - upper-extremity cast to immobilize the elbow (Fig. 33.4)."},
+  {id:79,sec:"Musculoskeletal Dysfunction",cast:"FULL_SPICA",q:"A nurse is caring for a young child in the cast shown. Which type of cast is it?",o:["Bilateral LLC","Single spica cast","Long leg cast (LLC)","Full spica cast"],a:3,r:"Full spica cast - spica casts immobilize the hip and knee (Fig. 33.4)."},
+  {id:80,sec:"Musculoskeletal Dysfunction",cast:"SHOULDER_SPICA",q:"A nurse identifies the cast shown in the picture. Which type of cast is it?",o:["Shoulder spica cast","Long arm cast (LAC)","Short arm cast (SAC)","Full spica cast"],a:0,r:"Shoulder spica cast (Fig. 33.4, types of casts)."},
+  {id:81,sec:"Musculoskeletal Dysfunction",cast:"BI_LLC",q:"A toddler is sitting up in the cast shown. Which type of cast is it?",o:["Long leg cast (LLC)","Bilateral LLC","Short leg cast (SLC)","Single spica cast"],a:1,r:"Bilateral long leg casts (Bilateral LLC) - lower-extremity casts on both legs (Fig. 33.4)."},
+  {id:82,sec:"Musculoskeletal Dysfunction",cast:"SPICA_15",q:"A nurse is caring for the child in the cast shown. Which type of cast is it?",o:["Single spica cast","Full spica cast","1 1/2 spica cast","Long leg cast (LLC)"],a:2,r:"1 1/2 spica cast - spica casts immobilize the hip and knee (Fig. 33.4)."},
+  {id:83,sec:"Musculoskeletal Dysfunction",cast:"SINGLE_SPICA",q:"A child has the cast shown after a hip procedure. Which type of cast is it?",o:["1 1/2 spica cast","Full spica cast","Long leg cast (LLC)","Single spica cast"],a:3,r:"Single spica cast - spica casts immobilize the hip and knee (Fig. 33.4)."},
+
+  // Section 10: Congenital Anomalies and Selected Topic (84-95)
+  {id:84,sec:"Congenital Anomalies & Selected Topic",q:"A newborn has a cleft lip and palate. What is the main nursing problem in the immediate care of this infant?",o:["Feeding and the parents' reaction","Hearing loss","Speech development","Respiratory infection"],a:0,r:"Feeding the infant and dealing with the parental reaction to the defect. Encourage expression of grief and fears; emphasize the positive aspects of the baby's appearance."},
+  {id:85,sec:"Congenital Anomalies & Selected Topic",q:"A mother is struggling to feed her infant with a cleft lip. How should the nurse help her?",o:["Regular nipple and rigid spoon","Adapted bottle and skin-to-skin contact","Cup only for all feeds","Feeding in the supine position"],a:1,r:"Use a special adapted bottle made for clefts (she can pump breast milk), skin-to-skin contact, and nonnutritive sucking at the breast after bottle feeding. Feeding aids: cup, syringe, Special Needs Feeder, Pigeon bottle."},
+  {id:86,sec:"Congenital Anomalies & Selected Topic",q:"An infant is scheduled for cleft palate repair. Which preoperative teaching should the nurse give the parents?",o:["Train the infant to use a spoon","Teach the parents to use a regular nipple after surgery","Train the infant to cup or syringe feeding","Avoid cup feeding until healed"],a:2,r:"Accustom the infant to cup-feeding / syringe-feeding several days before surgery; the same method is used postoperatively."},
+  {id:87,sec:"Congenital Anomalies & Selected Topic",q:"A family is worried about surgery for their baby's cleft lip. What is the appropriate response by the nurse?",o:["Reassure the family and avoid discussing the defect","Tell the family to wait until the child is older","Advise the family not to look at the defect","Listen, then explain appearance will improve"],a:3,r:"Encourage the parents to express grief and fears and emphasize the positive aspects of the infant."},
+  {id:88,sec:"Congenital Anomalies & Selected Topic",q:"An infant has just returned from cleft lip repair. Which nursing action protects the suture line?",o:["Avoid the prone position","Position prone to drain secretions","Let the infant suck on a pacifier","Put a finger in the mouth to inspect the suture"],a:0,r:"Avoid the prone position; position on the right side or upright in an infant seat; careful supervision so objects or fingers do not enter the mouth; use syringe or special feeding until healed."},
+  {id:89,sec:"Congenital Anomalies & Selected Topic",q:"An infant is recovering from cleft palate repair. Which item should the nurse avoid?",o:["Syringe feeding","Spoons, straws and other rigid utensils","Cup feeding","Soft diet"],a:1,r:"Rigid utensils - spoons, straws, hard-tipped sippy cups, forks - use an open cup for liquids. Clear liquids for 24 h, liquid diet for 2 weeks, soft diet for 6 weeks."},
+  {id:90,sec:"Congenital Anomalies & Selected Topic",q:"A toddler has just had cleft palate repair. Which complication should the nurse watch for?",o:["Bleeding from the palate","Dehydration from poor feeding","Airway compromise (stridor, difficulty breathing)","Pneumonia"],a:2,r:"Airway compromise (stridor, croup, difficulty breathing/swallowing); a tongue stitch may be used."},
+  {id:91,sec:"Congenital Anomalies & Selected Topic",q:"A nurse is teaching parents about cleft palate. Which long-term problems are associated with it?",o:["Speech problems and scoliosis","Otitis media and renal failure","Dental problems and hypertension","Speech problems, otitis media and dental problems"],a:3,r:"Speech problems, otitis media and middle ear effusion, possible hearing loss, upper respiratory infections, dental/orthodontic problems; feeding and growth failure."},
+  {id:92,sec:"Congenital Anomalies & Selected Topic",q:"The parents of a newborn with clubfoot ask what caused it. What should the nurse answer?",o:["The cause is unclear (genetic or familial tendency)","Maternal infection during pregnancy","Vitamin D deficiency","Birth trauma"],a:0,r:"The precise etiology is unclear (multiple mechanisms) with a strong genetic or familial tendency."},
+  {id:93,sec:"Congenital Anomalies & Selected Topic",q:"An infant with clubfoot has a cast applied. What is the nursing management?",o:["Remove the cast daily to check the skin","Observe skin and circulation; regular cast changes","Allow weight bearing on the cast","Apply lotion under the cast"],a:1,r:"Same as for any child in a cast: observe skin and circulation (rapid growth), parents need to understand the diagnosis and treatment, stress regular cast changes and follow-up. Treatment: correction, maintenance, follow-up to prevent recurrence."},
+  {id:94,sec:"Congenital Anomalies & Selected Topic",q:"A child is diagnosed with cerebral palsy. Which problem is the main manifestation?",o:["Disturbances of sensation and communication","Progressive muscle wasting","Altered muscle tone (spasticity) and poor coordination","Seizures only"],a:2,r:"A disorder of posture and movement from static brain injury: alterations in muscle tone (muscle stiffness / spasticity), abnormal motor performance, abnormal posture, reflex abnormalities, poor coordination."},
+  {id:95,sec:"Congenital Anomalies & Selected Topic",q:"A child with cerebral palsy needs help using adaptive utensils for eating and writing. Which referral is most appropriate?",o:["Physical therapy","Speech-language therapy","Special education","Occupational therapy"],a:3,r:"Occupational therapy (also physical therapy, speech-language therapy, special education, orthotic devices). Nursing: assessment, reinforce therapeutic plan, health maintenance, support the family."},
+
+  // Section 11: Diabetes Mellitus in Children (96-105)
+  {id:96,sec:"Diabetes Mellitus in Children",q:"A nurse is assessing a child with DKA. Which type of breathing is characteristic?",o:["Kussmaul respirations","Cheyne-Stokes respirations","Biot's respirations","Stridor"],a:0,r:"Kussmaul respirations - deep, rapid hyperventilation to blow off CO2 (metabolic acidosis)."},
+  {id:97,sec:"Diabetes Mellitus in Children",q:"A mother says she smells acetone on the breath of her child with type 1 diabetes. What does this indicate?",o:["Hyperglycemia without ketosis","Ketones (acetone) from fat breakdown","Hypoglycemia","Respiratory infection"],a:1,r:"Ketones - fat is broken down for energy and excess ketones are eliminated in the urine and lungs (acetone breath): sign of ketosis/DKA."},
+  {id:98,sec:"Diabetes Mellitus in Children",q:"A nurse tests the urine of a child with diabetic ketoacidosis. Which substance will be found?",o:["Glucose only","Protein only","Ketones (acetone)","Bilirubin"],a:2,r:"Ketones (acetone) and glucose (ketonuria and glycosuria)."},
+  {id:99,sec:"Diabetes Mellitus in Children",q:"A child is admitted to the ICU/ER with DKA. What is the nurse's priority intervention?",o:["Start oral rehydration","Give a subcutaneous insulin bolus","Give dextrose 10% IV","Obtain venous access"],a:3,r:"Obtain venous access to give fluids, electrolytes and insulin; also cardiac monitor, weight, bedside glucose and ketones."},
+  {id:100,sec:"Diabetes Mellitus in Children",q:"A child with DKA is receiving IV fluids. Which IV solution is used first?",o:["0.9% normal saline","Dextrose 5% in 0.45% saline","Lactated Ringer's","Dextrose 10%"],a:0,r:"0.9% normal saline. Deficit replaced evenly over 36-48 hours to reduce the risk of cerebral edema; potassium replaced."},
+  {id:101,sec:"Diabetes Mellitus in Children",q:"A nurse is teaching a child newly diagnosed with diabetes about insulin. Which statement matches each insulin with its action?",o:["Novolin R long, Novolin N rapid, Lantus short","Novolin R short, Novolin N intermediate, Lantus long","Novolin R rapid, Novolin N long, Lantus intermediate","Novolin R intermediate, Novolin N short, Lantus long"],a:1,r:"Rapid-acting (NovoLog): onset 15 min, peak 30-90 min. Short-acting / regular (Novolin R): onset 30 min, peak 2-4 h. Intermediate (Novolin N): onset 2-6 h, peak 4-14 h. Long-acting (Lantus): 6-14 h, no peak."},
+  {id:102,sec:"Diabetes Mellitus in Children",q:"A child with type 1 diabetes suddenly becomes tearful and irritable. Which signs occur in hypoglycemia?",o:["Deep rapid breathing with fruity breath","Polyuria and polydipsia","Behavior change such as tearfulness or euphoria","Dry skin and flushing"],a:2,r:"Caused by increased adrenergic activity and impaired brain function; parents recognize a change in behavior - tearfulness or euphoria. Episodes occur most commonly before meals or when the insulin effect is peaking."},
+  {id:103,sec:"Diabetes Mellitus in Children",q:"A child with diabetes shows signs of hypoglycemia at school or home. What should the nurse do?",o:["Give 10-15 g of complex carbohydrate such as bread","Give a protein snack only","Give insulin and recheck","Give 10-15 g of simple carbohydrate"],a:3,r:"Give 10-15 g of simple carbohydrate (1 tablespoon of table sugar, juice or milk); then a complex carbohydrate and a protein (bread, peanut butter or milk)."},
+  {id:104,sec:"Diabetes Mellitus in Children",q:"A child with diabetes has physical education today. What should the nurse tell the teacher?",o:["Exercise is encouraged; insulin is given as directed before eating","Restrict exercise and give less insulin","Give extra insulin before exercise","Exercise only after a large meal"],a:0,r:"Exercise is encouraged, not restricted; insulin is administered as directed before eating; the child carries glucose tabs, sugar cubes or candy."},
+  {id:105,sec:"Diabetes Mellitus in Children",q:"A teenager with diabetes asks about long-term risks. Which complications should the nurse mention?",o:["Nephropathy, retinopathy and DKA","Nephropathy, retinopathy and neuropathy","Retinopathy, neuropathy and hypoglycemia","Cardiovascular disease and hypoglycemia"],a:1,r:"Micro: nephropathy, retinopathy, neuropathy. Macro: cardiovascular disease - hypertension, stroke, myocardial infarction."},
+
+  // Section 12: The Child with Cancer (106-118)
+  {id:106,sec:"The Child with Cancer",q:"A mother whose child was just diagnosed with cancer asks, 'Did I do something to cause it?' What is the appropriate response?",o:["Cancer is caused by lifestyle and diet","Cancer is always inherited from a parent","Cancer results from genetic changes and is not necessarily hereditary","Cancer is caused by infections during pregnancy"],a:2,r:"Cancer results from genetic alteration (unregulated proliferation of cells) - multiple genetic events - it is not necessarily hereditary and lifestyle has little effect in children (etiology slide)."},
+  {id:107,sec:"The Child with Cancer",q:"A child on chemotherapy has alopecia, and the mother is afraid of bullying; she will not send him to school. What should the nurse advise?",o:["Keep him home until his hair regrows","Shave the head and send him to school","Ask the teacher to explain to classmates","Wear a hat or wig"],a:3,r:"Wear a hat or wig (families may choose wigs or hats); hair regrows in 3-6 months, sometimes with different texture or color."},
+  {id:108,sec:"The Child with Cancer",q:"A child with leukemia starts chemotherapy and tumor cells break down rapidly. Which oncologic emergency should the nurse suspect?",o:["Tumor lysis syndrome","Spinal cord compression","Superior vena cava syndrome","DIC"],a:0,r:"Tumor lysis syndrome: hyperuricemia, hypocalcemia, hyperphosphatemia, hyperkalemia."},
+  {id:109,sec:"The Child with Cancer",q:"A nurse reads in the chart that a child with leukemia has hyperleukocytosis. What does this mean?",o:["Very low white blood cell count","Extremely high white blood cell count","Low platelet count","Low neutrophil count"],a:1,r:"Extremely high white blood cell count in the blood."},
+  {id:110,sec:"The Child with Cancer",q:"A child with a chest tumor has facial and neck cyanosis, upper extremity edema and cough. Which complication should the nurse suspect?",o:["Spinal cord compression","Tumor lysis syndrome","Superior vena cava syndrome","Hyperleukocytosis"],a:2,r:"Superior vena cava syndrome (airway compression - respiratory failure without immediate treatment)."},
+  {id:111,sec:"The Child with Cancer",q:"A child with a tumor develops sudden back pain. Which finding indicates spinal cord compression?",o:["Facial cyanosis and upper extremity edema","Hematuria and dysuria","Hyperkalemia and hypocalcemia","Limb weakness, sensory change, bladder loss"],a:3,r:"Extremity weakness, sensory changes and loss of bladder control; MRI is the standard test."},
+  {id:112,sec:"The Child with Cancer",q:"A child with cancer bleeds from several sites, and the nurse suspects DIC. What is DIC?",o:["Widespread clotting that leads to bleeding","Widespread bleeding that leads to clotting","Excess platelet production in the marrow","Severe anemia from iron loss"],a:0,r:"Disseminated intravascular coagulation: excess microthrombi throughout the vascular system impair clotting and cause life-threatening bleeding; due to severe infection/sepsis."},
+  {id:113,sec:"The Child with Cancer",q:"A child receiving chemotherapy has a low neutrophil count. What should the nurse teach the family to prevent infection?",o:["Take temperatures rectally","Hand washing by all family members","Visit crowded places","Give live vaccines"],a:1,r:"Hand washing by all family members; infection is the most serious risk when the absolute neutrophil count is below 500/mm3."},
+  {id:114,sec:"The Child with Cancer",q:"A child is scheduled for chemotherapy and has severe nausea and vomiting. When should the nurse give the antiemetics?",o:["1 to 2 hours after chemotherapy","Only when vomiting starts","30 minutes to 1 hour before chemotherapy","Once daily at bedtime"],a:2,r:"30 minutes to 1 hour before chemotherapy and then regularly for at least 24 hours afterwards."},
+  {id:115,sec:"The Child with Cancer",q:"A child receiving chemotherapy has a poor appetite. Which nutritional approach is best?",o:["A strict bland, low-calorie diet","Fasting during treatment","Large meals three times a day","A varied, individualized diet"],a:3,r:"Varied, individualized diet with ongoing dietary support (poor appetite, mucositis and taste changes reduce intake)."},
+  {id:116,sec:"The Child with Cancer",q:"A child on chemotherapy has stomatitis (mucosal ulceration). Which nursing action is appropriate?",o:["Avoid lemon glycerin swabs and hydrogen peroxide","Use lemon glycerin swabs","Use hydrogen peroxide rinses","Brush with a hard brush"],a:0,r:"Avoid lemon glycerin swabs and hydrogen peroxide (they irritate the mucosa); stomatitis produces painful ulcers that make eating difficult."},
+  {id:117,sec:"The Child with Cancer",q:"A child receiving chemotherapy has hemorrhagic cystitis. What happens, and how is it prevented?",o:["Bacterial kidney infection; antibiotics prevent it","Sterile bladder inflammation; hydration prevents it","Bladder stones; high calcium prevents it","Bladder inflammation; fluid restriction prevents it"],a:1,r:"Sterile inflammation of the bladder from chemo/radiation; prevented by aggressive hydration, frequent voiding and protective agents before and after treatment."},
+  {id:118,sec:"The Child with Cancer",q:"A child on steroids is gaining weight and feels bad about his appearance. What should the nurse advise?",o:["Stop the steroid","Restrict calories to prevent weight gain","Loose clothes; reassure changes are temporary","Wear tight clothes"],a:2,r:"Reassure that Cushingoid changes are temporary; advise the parents to dress the child in loose-fitting clothes."},
+
+  // Section 13: Selected Topic: Children in Saudi Arabia (119-127)
+  {id:119,sec:"Children in Saudi Arabia",q:"A nurse takes blood drops from the heel of a newborn before leaving the hospital. Which screening program is this?",o:["Child Health Passport","Vaccination Reminder Service","Universal Newborn Hearing Screening","The National Newborn Screening Program"],a:3,r:"The National Newborn Screening Program (heel prick on blotting paper; started in Saudi Arabia in 1426 AH/2005) - early detection of genetic metabolic, endocrine and blood diseases."},
+  {id:120,sec:"Children in Saudi Arabia",q:"A nurse is preparing the newborn screening. When should the nurse collect the sample?",o:["Within 24 to 72 hours after birth","After 3 days","At 2 weeks","At the 6-month visit"],a:0,r:"Within 24 to 72 hours after birth; it may be taken up to 28 days if not possible in the first 72 hours."},
+  {id:121,sec:"Children in Saudi Arabia",q:"A mother asks what happens if her baby's screening result is positive. What should the nurse answer?",o:["The family is told to repeat the test after 6 months","The family is called and returns to the clinic","The result is recorded without notification","The family is referred to a private lab"],a:1,r:"The hospital is notified, the coordinator phones the family and they must return to the clinic (MOH clinic) where the doctor informs them."},
+  {id:122,sec:"Children in Saudi Arabia",q:"A nurse is screening a child before vaccination. Which condition is a contraindication?",o:["Mild runny nose","Previous mild redness at the site","Allergy to a vaccine component such as eggs","Low birth weight"],a:2,r:"Allergy to a vaccine component - e.g., eggs, severe allergic reaction to a previous dose, neurological disorders (epilepsy, convulsions); children with HIV should not be given immunizations."},
+  {id:123,sec:"Children in Saudi Arabia",q:"A mother brings her infant for vaccination. What should the nurse ask the mother before giving the vaccine?",o:["Egg allergy only","Infection symptoms only","Previous hospital admissions and diet","Allergy (egg), infection and past reactions"],a:3,r:"Symptoms of infection, myalgias, the injection site, allergy (above all egg allergy) and previous reaction; be ready for anaphylaxis."},
+  {id:124,sec:"Children in Saudi Arabia",q:"A mother asks about the most common side effect after vaccination. What should the nurse tell her?",o:["Pain and redness at the injection site; mild fever","Seizures and high fever","Permanent paralysis","Cyanosis and apnea"],a:0,r:"Pain and redness at the injection site, mild swelling, mild fever, rash, headache or body aches within a day or two (1-2 weeks for MMR and chickenpox). Serious allergic reactions are very rare."},
+  {id:125,sec:"Children in Saudi Arabia",q:"A nurse is preparing to give a vaccine. Which should the nurse consider most?",o:["The child's age and weight only","Side effects and contraindications such as allergy","The vaccine storage temperature","Side effects only"],a:1,r:"Side effects and contraindications (allergy), and the nursing considerations: infection symptoms, myalgia, injection site, anaphylaxis."},
+  {id:126,sec:"Children in Saudi Arabia",q:"Parents are hesitant about vaccines for their child. What should the nurse do?",o:["Tell them vaccines are mandatory","Give them a leaflet and end the discussion","Give accurate information; acknowledge concerns","Ask them to sign a refusal form and leave"],a:2,r:"Provide accurate, user-friendly information (necessity, disease prevented, side effects), acknowledge concerns in an empathetic, non-judgmental way; delay exposes the child to preventable infection."},
+  {id:127,sec:"Children in Saudi Arabia",q:"Parents of an infant due for multiple vaccines refuse to have them given together. What should the nurse offer?",o:["Insist on all injections at once","Postpone all vaccines for 6 months","Skip the vaccines the parents refuse","Be flexible; spread out the injections"],a:3,r:"Be flexible: give parents options (spread out the injections) - especially for infants who must receive multiple injections."}
+];
+
+/* Inline SVG Cast Schematics (Q75-Q83) */
+function getCastSVG(type, revealed) {
+  const c = "#93c5fd", stroke = "#1e3a8a", skin = "#fde68a";
+  const labels = {
+    LLC: "Clue: Covers thigh, knee, lower leg & ankle (LLC)",
+    SLC: "Clue: Below knee to foot, immobilizes ankle (SLC)",
+    SAC: "Clue: Forearm & wrist only, elbow free (SAC)",
+    LAC: "Clue: Upper arm, elbow & forearm (LAC)",
+    FULL_SPICA: "Clue: Torso + BOTH legs fully immobilized",
+    SHOULDER_SPICA: "Clue: Torso + shoulder & arm with support bar",
+    BI_LLC: "Clue: BOTH legs in long leg casts connected by bar",
+    SPICA_15: "Clue: Torso + 1 full leg + 1 half leg (to knee)",
+    SINGLE_SPICA: "Clue: Torso + ONE leg only"
+  };
+  let body = "";
+  if (type === "LLC") {
+    body = `<rect x="65" y="25" width="32" height="125" rx="10" fill="${c}" stroke="${stroke}" stroke-width="3"/>
+            <rect x="65" y="135" width="46" height="22" rx="8" fill="${c}" stroke="${stroke}" stroke-width="3"/>
+            <rect x="118" y="25" width="28" height="120" rx="10" fill="${skin}" stroke="#b45309" stroke-width="2"/>`;
+  } else if (type === "SLC") {
+    body = `<rect x="68" y="20" width="28" height="58" rx="8" fill="${skin}" stroke="#b45309" stroke-width="2"/>
+            <rect x="65" y="75" width="34" height="75" rx="10" fill="${c}" stroke="${stroke}" stroke-width="3"/>
+            <rect x="65" y="135" width="46" height="22" rx="8" fill="${c}" stroke="${stroke}" stroke-width="3"/>`;
+  } else if (type === "SAC") {
+    body = `<rect x="40" y="65" width="55" height="28" rx="8" fill="${skin}" stroke="#b45309" stroke-width="2"/>
+            <rect x="88" y="60" width="90" height="36" rx="12" fill="#fca5a5" stroke="#991b1b" stroke-width="3"/>`;
+  } else if (type === "LAC") {
+    body = `<path d="M55 20 H92 V98 H175 V134 H55 Z" fill="#fde047" stroke="#854d0e" stroke-width="3" stroke-linejoin="round"/>`;
+  } else if (type === "FULL_SPICA") {
+    body = `<rect x="62" y="18" width="88" height="56" rx="10" fill="#fde047" stroke="#854d0e" stroke-width="3"/>
+            <rect x="62" y="70" width="34" height="82" rx="10" fill="#fde047" stroke="#854d0e" stroke-width="3"/>
+            <rect x="116" y="70" width="34" height="82" rx="10" fill="#fde047" stroke="#854d0e" stroke-width="3"/>
+            <line x1="96" y1="125" x2="116" y2="125" stroke="#475569" stroke-width="6"/>`;
+  } else if (type === "SHOULDER_SPICA") {
+    body = `<rect x="82" y="25" width="76" height="110" rx="14" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>
+            <rect x="20" y="45" width="72" height="32" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="3" transform="rotate(-12 60 60)"/>
+            <line x1="58" y1="78" x2="86" y2="108" stroke="#475569" stroke-width="6"/>`;
+  } else if (type === "BI_LLC") {
+    body = `<rect x="45" y="45" width="34" height="105" rx="10" fill="${c}" stroke="${stroke}" stroke-width="3"/>
+            <rect x="132" y="45" width="34" height="105" rx="10" fill="${c}" stroke="${stroke}" stroke-width="3"/>
+            <line x1="79" y1="110" x2="132" y2="110" stroke="#475569" stroke-width="6"/>
+            <rect x="75" y="22" width="60" height="30" rx="8" fill="#fda4af" stroke="#9f1239" stroke-width="2"/>`;
+  } else if (type === "SPICA_15") {
+    body = `<rect x="62" y="18" width="88" height="54" rx="10" fill="#fbcfe8" stroke="#9d174d" stroke-width="3"/>
+            <rect x="62" y="68" width="36" height="84" rx="10" fill="#fbcfe8" stroke="#9d174d" stroke-width="3"/>
+            <rect x="114" y="68" width="36" height="40" rx="10" fill="#fbcfe8" stroke="#9d174d" stroke-width="3"/>
+            <rect x="118" y="108" width="28" height="44" rx="8" fill="${skin}" stroke="#b45309" stroke-width="2"/>`;
+  } else if (type === "SINGLE_SPICA") {
+    body = `<rect x="62" y="18" width="88" height="54" rx="10" fill="#fef08a" stroke="#854d0e" stroke-width="3"/>
+            <rect x="62" y="68" width="36" height="84" rx="10" fill="#fef08a" stroke="#854d0e" stroke-width="3"/>
+            <rect x="116" y="72" width="30" height="80" rx="10" fill="${skin}" stroke="#b45309" stroke-width="2"/>`;
+  }
+  return `<div class="svg-cast-box">
+    <svg viewBox="0 0 212 168" aria-label="Cast Schematic">${body}</svg>
+    <div class="svg-cast-caption">${revealed ? labels[type] : "Identify this pediatric cast type (Fig. 33.4)"}</div>
+  </div>`;
+}
+
+/* =========================================================
+   STATE MANAGEMENT
+   ========================================================= */
+let state = {
+  section: "ALL",
+  deck: [],
+  idx: 0,
+  selectedOpt: null,
+  answers: {},      // { qid: { chosenOriginal, correct, choiceOrder } }
+  flags: {},
+  notes: {},
+  shuffleQ: false,
+  shuffleA: false,
+  fxOn: true,
+  streak: 0,
+  points: 0,
+  seconds: 0,
+  fontScale: 1
+};
+
+const SECTIONS = ["ALL", ...new Set(RAW_MCQS.map(q => q.sec))];
+
+/* Intro Timer (3 seconds) */
+function hideIntro() {
+  document.getElementById("intro-overlay").classList.add("hide");
+}
+setTimeout(hideIntro, 3000);
+
+/* Repeating Animated Copyright Banner (AMER ❤️ ALSHARIF) */
+function triggerAmerBanner() {
+  const b = document.getElementById("amer-banner");
+  b.classList.add("show");
+  setTimeout(() => b.classList.remove("show"), 4500);
+}
+setTimeout(() => {
+  triggerAmerBanner();
+  setInterval(triggerAmerBanner, 16000);
+}, 4200);
+
+/* Stopwatch */
+setInterval(() => {
+  state.seconds++;
+  const m = String(Math.floor(state.seconds / 60)).padStart(2, "0");
+  const s = String(state.seconds % 60).padStart(2, "0");
+  document.getElementById("stat-timer").textContent = `${m}:${s}`;
+}, 1000);
+
+/* Helpers */
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildDeck() {
+  let list = state.section === "ALL" ? RAW_MCQS.slice() : RAW_MCQS.filter(q => q.sec === state.section);
+  if (state.shuffleQ) list = shuffle(list);
+  state.deck = list;
+  state.idx = 0;
+  state.selectedOpt = null;
+  renderCategories();
+  renderQuestion();
+}
+
+/* UI, Theme, Font & Fullscreen */
+function setUI(ui) {
+  document.documentElement.setAttribute("data-ui", ui);
+  ["royal", "pastel", "neon"].forEach(u => document.getElementById("ui-" + u).classList.toggle("active", u === ui));
+}
+function setTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+}
+function toggleFX() {
+  state.fxOn = !state.fxOn;
+  const b = document.getElementById("btn-fx");
+  b.textContent = state.fxOn ? "✨ FX: ON" : "FX: OFF";
+  b.classList.toggle("active", state.fxOn);
+}
+function toggleShuffleQ() {
+  state.shuffleQ = !state.shuffleQ;
+  document.getElementById("btn-shuf-q").classList.toggle("active", state.shuffleQ);
+  buildDeck();
+}
+function toggleShuffleA() {
+  state.shuffleA = !state.shuffleA;
+  document.getElementById("btn-shuf-a").classList.toggle("active", state.shuffleA);
+  renderQuestion();
+}
+function changeFont(delta) {
+  state.fontScale = Math.max(0.85, Math.min(1.28, +(state.fontScale + delta).toFixed(2)));
+  document.documentElement.style.setProperty("--font-scale", state.fontScale);
+}
+function toggleFullscreen() {
+  try {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.();
+    } else {
+      document.exitFullscreen?.();
+    }
+  } catch (e) {}
+}
+
+/* Render Category Pills */
+function renderCategories() {
+  const el = document.getElementById("cat-strip");
+  el.innerHTML = SECTIONS.map(sec => {
+    const label = sec === "ALL" ? `All (${RAW_MCQS.length})` : sec;
+    return `<button class="cat-tile ${state.section === sec ? 'active' : ''}" onclick="selectSection('${sec.replace(/'/g, "\\'")}')">${label}</button>`;
+  }).join("");
+}
+function selectSection(sec) {
+  state.section = sec;
+  document.getElementById("results-view").style.display = "none";
+  document.getElementById("quiz-view").style.display = "block";
+  buildDeck();
+}
+
+/* Rank Calculation */
+function getRankInfo() {
+  const answered = Object.values(state.answers);
+  const correct = answered.filter(x => x.correct).length;
+  const pct = answered.length ? Math.round((correct / answered.length) * 100) : 0;
+  if (correct >= 100) return { title: "Pediatric Legend", emoji: "👑", lvl: 5, pct };
+  if (correct >= 60)  return { title: "Care Champion", emoji: "🏆", lvl: 4, pct };
+  if (correct >= 30)  return { title: "Ward Star", emoji: "⭐", lvl: 3, pct };
+  if (correct >= 10)  return { title: "Pediatric Explorer", emoji: "🩺", lvl: 2, pct };
+  return { title: "Newborn Novice", emoji: "🍼", lvl: 1, pct };
+}
+
+function updateStatsUI() {
+  const answered = Object.values(state.answers);
+  const correct = answered.filter(x => x.correct).length;
+  const total = state.deck.length || 1;
+  const progPct = Math.round(((state.idx + 1) / total) * 100);
+  const rk = getRankInfo();
+
+  document.getElementById("stat-progress").textContent = `${state.idx + 1}/${total}`;
+  document.getElementById("stat-score").textContent = `✓ ${correct}`;
+  document.getElementById("hero-rank").textContent = `${rk.emoji} ${rk.title} • Level ${rk.lvl}`;
+  document.getElementById("hero-streak").textContent = `Streak: ${state.streak} 🔥 • Accuracy: ${rk.pct}%`;
+  document.getElementById("hero-pct").textContent = `${progPct}%`;
+  document.getElementById("hero-progress-fill").style.width = `${progPct}%`;
+}
+
+/* Render Active Question */
+function renderQuestion() {
+  const q = state.deck[state.idx];
+  if (!q) return;
+
+  const saved = state.answers[q.id];
+  const order = saved?.choiceOrder || (state.shuffleA ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3]);
+  q._currentOrder = order;
+
+  document.getElementById("q-num-badge").textContent = `Q${q.id}`;
+  document.getElementById("q-sec-badge").textContent = q.sec;
+  document.getElementById("q-text").textContent = q.q;
+  document.getElementById("btn-flag").classList.toggle("flagged", !!state.flags[q.id]);
+  document.getElementById("btn-flag").textContent = state.flags[q.id] ? "🚩 Flagged" : "🚩 Flag";
+  document.getElementById("note-input").value = state.notes[q.id] || "";
+
+  // Inline SVG for cast identification questions (Q75-Q83)
+  document.getElementById("q-svg-container").innerHTML = q.cast ? getCastSVG(q.cast, !!saved) : "";
+
+  const letters = ["A", "B", "C", "D"];
+  const listEl = document.getElementById("options-list");
+  listEl.innerHTML = order.map((origIdx, dispIdx) => {
+    let cls = "option-btn";
+    if (saved) {
+      if (origIdx === q.a) cls += " correct";
+      else if (origIdx === saved.chosenOriginal) cls += " wrong";
+    } else if (state.selectedOpt === origIdx) {
+      cls += " selected";
+    }
+    return `<button class="${cls}" ${saved ? "disabled" : ""} onclick="pickOption(${origIdx})">
+      <span class="opt-letter">${letters[dispIdx]}</span>
+      <span>${q.o[origIdx]}</span>
+    </button>`;
+  }).join("");
+
+  const ratEl = document.getElementById("rationale-container");
+  if (saved) {
+    ratEl.innerHTML = `<div class="rationale-box ${saved.correct ? 'correct-rat' : 'wrong-rat'}">
+      <strong>${saved.correct ? "✅ Correct!" : "❌ Not quite."} Answer: ${letters[order.indexOf(q.a)]}</strong><br>
+      ${q.r}
+    </div>`;
+  } else {
+    ratEl.innerHTML = "";
+  }
+
+  document.getElementById("btn-back").disabled = state.idx === 0;
+  document.getElementById("btn-submit").style.display = saved ? "none" : "inline-flex";
+  document.getElementById("btn-next").innerHTML = state.idx === state.deck.length - 1
+    ? `Finish <span class="arrow-float-r">🏁</span>`
+    : `Next <span class="arrow-float-r">→</span>`;
+
+  updateStatsUI();
+}
+
+function pickOption(origIdx) {
+  state.selectedOpt = origIdx;
+  renderQuestion();
+}
+
+function submitAnswer() {
+  const q = state.deck[state.idx];
+  if (!q || state.answers[q.id] || state.selectedOpt === null) return;
+  const isCorrect = state.selectedOpt === q.a;
+  state.answers[q.id] = {
+    chosenOriginal: state.selectedOpt,
+    correct: isCorrect,
+    choiceOrder: q._currentOrder
+  };
+  if (isCorrect) {
+    state.streak++;
+    state.points += 10 + Math.min(state.streak, 5) * 2;
+  } else {
+    state.streak = 0;
+  }
+  state.selectedOpt = null;
+  renderQuestion();
+  if (state.fxOn) fireRandomEffect(isCorrect);
+  showRankGlance(isCorrect);
+}
+
+function goPrev() {
+  if (state.idx > 0) {
+    state.idx--;
+    state.selectedOpt = null;
+    renderQuestion();
+  }
+}
+function goNext() {
+  if (state.idx < state.deck.length - 1) {
+    state.idx++;
+    state.selectedOpt = null;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+function toggleFlag() {
+  const q = state.deck[state.idx];
+  if (!q) return;
+  state.flags[q.id] = !state.flags[q.id];
+  renderQuestion();
+}
+function toggleNote() {
+  document.getElementById("notes-box").classList.toggle("open");
+}
+function saveNote(val) {
+  const q = state.deck[state.idx];
+  if (q) state.notes[q.id] = val;
+}
+
+/* =========================================================
+   ADORABLE 4-SECOND RANK GLANCE OVERLAY
+   ========================================================= */
+let rgTimer = null;
+function showRankGlance(isCorrect) {
+  const rk = getRankInfo();
+  const overlay = document.getElementById("rank-glance");
+  document.getElementById("rg-mascot").textContent = isCorrect ? rk.emoji : "💪";
+  const st = document.getElementById("rg-status");
+  st.textContent = isCorrect ? "Brilliant Answer! 🎉" : "Good Try! Learn & Shine 💡";
+  st.className = "rank-status " + (isCorrect ? "ok" : "no");
+  document.getElementById("rg-title").textContent = rk.title;
+  const phrases = isCorrect
+    ? ["You're rocking Pediatric Nursing!", "Future top nurse right here!", "Awesome clinical judgment!"]
+    : ["Every missed question builds mastery!", "Review the rationale and keep going!", "You've got this! Next one is yours!"];
+  document.getElementById("rg-phrase").textContent = phrases[Math.floor(Math.random() * phrases.length)];
+  document.getElementById("rg-streak").textContent = `${state.streak} 🔥`;
+  document.getElementById("rg-acc").textContent = `${rk.pct}%`;
+  document.getElementById("rg-pts").textContent = isCorrect ? `+${10 + Math.min(state.streak, 5) * 2}` : "+0";
+
+  const fill = document.getElementById("rg-fill");
+  fill.style.transition = "none";
+  fill.style.transform = "scaleX(1)";
+  overlay.classList.add("show");
+  requestAnimationFrame(() => {
+    fill.style.transition = "transform 4s linear";
+    fill.style.transform = "scaleX(0)";
+  });
+  clearTimeout(rgTimer);
+  rgTimer = setTimeout(closeRankGlance, 4000);
+}
+function closeRankGlance() {
+  clearTimeout(rgTimer);
+  document.getElementById("rank-glance").classList.remove("show");
+}
+
+/* =========================================================
+   3 RANDOMIZED IMAGE-INSPIRED CANVAS EFFECTS
+   1. Solar Burst / Star Blast
+   2. Fire & Molten Sparks
+   3. Lightning Vortex / Tornado
+   ========================================================= */
+const canvas = document.getElementById("fx-canvas");
+const ctx = canvas.getContext("2d");
+let particles = [], fxMode = 0, fxAlpha = 0, fxRunning = false;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function fireRandomEffect(isCorrect) {
+  particles = [];
+  const cx = canvas.width / 2, cy = canvas.height / 2;
+  if (!isCorrect) {
+    fxMode = 9; // Gentle amber ripple
+    for (let i = 0; i < 24; i++) {
+      const a = (Math.PI * 2 * i) / 24;
+      particles.push({ x: cx, y: cy, vx: Math.cos(a) * 4, vy: Math.sin(a) * 4, life: 45, max: 45, size: 4, color: "#f59e0b" });
+    }
+  } else {
+    fxMode = Math.floor(Math.random() * 3); // 0=Solar Burst, 1=Fire&Molten, 2=Lightning Vortex
+    const count = fxMode === 2 ? 75 : 65;
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const spd = 2.5 + Math.random() * (fxMode === 0 ? 11 : 8);
+      let color = "#fde047";
+      if (fxMode === 0) color = i % 3 === 0 ? "#ffffff" : (i % 2 === 0 ? "#facc15" : "#f97316");
+      if (fxMode === 1) color = i % 3 === 0 ? "#fef08a" : (i % 2 === 0 ? "#f97316" : "#ef4444");
+      if (fxMode === 2) color = i % 2 === 0 ? "#38bdf8" : "#fbbf24";
+      particles.push({
+        x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+        life: 55 + Math.random() * 25, max: 80,
+        size: fxMode === 1 ? 6 + Math.random() * 6 : 3 + Math.random() * 5,
+        angle: ang, dist: 15 + Math.random() * 20, color
+      });
+    }
+  }
+  fxAlpha = 1;
+  if (!fxRunning) { fxRunning = true; loopFX(); }
+}
+
+function loopFX() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const cx = canvas.width / 2, cy = canvas.height / 2;
+
+  if (fxMode === 0 && fxAlpha > 0.05) {
+    // Solar Burst Rays
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.strokeStyle = `rgba(253, 224, 71, ${fxAlpha * 0.7})`;
+    ctx.lineWidth = 4;
+    for (let i = 0; i < 12; i++) {
+      const a = (Math.PI * 2 * i) / 12 + (1 - fxAlpha) * 0.4;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * 20, Math.sin(a) * 20);
+      ctx.lineTo(Math.cos(a) * (120 + (1 - fxAlpha) * 220), Math.sin(a) * (120 + (1 - fxAlpha) * 220));
+      ctx.stroke();
+    }
+    ctx.restore();
+    fxAlpha *= 0.92;
+  }
+
+  let alive = 0;
+  for (const p of particles) {
+    if (p.life <= 0) continue;
+    alive++;
+    p.life--;
+    const t = p.life / p.max;
+    if (fxMode === 2) {
+      // Swirling Lightning Vortex
+      p.angle += 0.16;
+      p.dist += 4.2;
+      p.x = cx + Math.cos(p.angle) * p.dist;
+      p.y = cy + Math.sin(p.angle) * p.dist;
+    } else {
+      p.x += p.vx; p.y += p.vy;
+      if (fxMode === 1) p.vy += 0.12; // Molten gravity
+    }
+    ctx.globalAlpha = Math.max(0, t);
+    ctx.fillStyle = p.color;
+    if (fxMode === 1) {
+      ctx.fillRect(p.x - p.size/2, p.y - p.size/2, p.size, p.size); // Pixel fire sparks
+    } else {
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1;
+
+  if (alive > 0) requestAnimationFrame(loopFX);
+  else { fxRunning = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+}
+
+/* =========================================================
+   QUESTION GRID DRAWER & RESULTS SUMMARY
+   ========================================================= */
+function openGrid() {
+  const g = document.getElementById("q-grid");
+  g.innerHTML = state.deck.map((q, i) => {
+    const ans = state.answers[q.id];
+    let cls = i === state.idx ? "current" : "";
+    if (ans) cls += ans.correct ? " ok" : " bad";
+    if (state.flags[q.id]) cls += " flag";
+    return `<button class="${cls}" onclick="jumpTo(${i})">${q.id}</button>`;
+  }).join("");
+  document.getElementById("grid-drawer").classList.add("open");
+}
+function closeGrid() {
+  document.getElementById("grid-drawer").classList.remove("open");
+}
+function jumpTo(i) {
+  state.idx = i;
+  state.selectedOpt = null;
+  closeGrid();
+  document.getElementById("results-view").style.display = "none";
+  document.getElementById("quiz-view").style.display = "block";
+  renderQuestion();
+}
+
+function showResults() {
+  document.getElementById("quiz-view").style.display = "none";
+  const rv = document.getElementById("results-view");
+  rv.style.display = "block";
+  const rk = getRankInfo();
+  const ansCount = Object.keys(state.answers).length;
+  const corrCount = Object.values(state.answers).filter(x => x.correct).length;
+  const missedCount = ansCount - corrCount;
+
+  const secRows = SECTIONS.filter(s => s !== "ALL").map(sec => {
+    const qs = RAW_MCQS.filter(q => q.sec === sec);
+    const done = qs.filter(q => state.answers[q.id]).length;
+    const ok = qs.filter(q => state.answers[q.id]?.correct).length;
+    const pct = done ? Math.round((ok / done) * 100) : 0;
+    return `<div class="sec-row">
+      <span style="flex:1;">${sec}</span>
+      <span>${ok}/${qs.length}</span>
+      <div class="mini-bar"><div style="width:${pct}%"></div></div>
+      <span style="width:38px;text-align:right;">${pct}%</span>
+    </div>`;
+  }).join("");
+
+  rv.innerHTML = `<div class="results-card">
+    <div style="text-align:center;margin-bottom:18px;">
+      <div style="font-size:3rem;">${rk.emoji}</div>
+      <h2 style="margin:6px 0;">${rk.title}</h2>
+      <div style="color:var(--text-muted);font-weight:700;">Answered: ${ansCount}/127 • Correct: ${corrCount} • Missed: ${missedCount} • Accuracy: ${rk.pct}%</div>
+    </div>
+    <h4 style="margin:12px 0 8px;">Section-by-Section Accuracy</h4>
+    ${secRows}
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px;">
+      <button class="nav-btn back" onclick="jumpTo(state.idx)">← Back to Quiz</button>
+      ${missedCount > 0 ? `<button class="nav-btn submit" onclick="reviewMissed()">Review Missed (${missedCount})</button>` : ""}
+      <button class="nav-btn next" onclick="restartQuiz()">🔄 Restart Quiz</button>
+    </div>
+  </div>`;
+}
+
+function reviewMissed() {
+  const missed = RAW_MCQS.filter(q => state.answers[q.id] && !state.answers[q.id].correct);
+  if (!missed.length) return;
+  state.deck = missed;
+  state.idx = 0;
+  document.getElementById("results-view").style.display = "none";
+  document.getElementById("quiz-view").style.display = "block";
+  renderQuestion();
+}
+
+function restartQuiz() {
+  state.answers = {};
+  state.streak = 0;
+  state.points = 0;
+  state.seconds = 0;
+  document.getElementById("results-view").style.display = "none";
+  document.getElementById("quiz-view").style.display = "block";
+  buildDeck();
+}
+
+/* Boot */
+buildDeck();
+</script>
+</body>
+</html>
